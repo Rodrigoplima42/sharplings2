@@ -1,0 +1,25 @@
+Como o LINQ é feito
+
+O Where, em essência, é só isto:
+
+    int[] n = [1, 2, 3, 4];
+    Console.WriteLine(string.Join(" ", n.Filtrar(x => x > 2)));     // 3 4
+
+    static class Meu
+    {
+        public static IEnumerable<T> Filtrar<T>(
+            this IEnumerable<T> itens, Func<T, bool> serve)
+        {
+            foreach (T item in itens)
+                if (serve(item)) yield return item;
+        }
+    }
+
+Três peças que você já conhece: this no primeiro parâmetro, para chamar com
+ponto; um tipo em aberto; e yield, para ser preguiçoso.
+
+Receber e devolver IEnumerable<T> é o que permite encadear. Cada operador é
+um cano, e os itens passam por todos, um de cada vez.
+
+Onde se erra: receber List<T> no parâmetro. Aí o operador não aceita o
+resultado de um Where, que não é uma List.

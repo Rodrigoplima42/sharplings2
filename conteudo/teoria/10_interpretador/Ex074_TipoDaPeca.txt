@@ -1,0 +1,26 @@
+Palavras reservadas
+
+É por isto que você não pode criar uma variável chamada while: o compilador
+confere a lista de palavras antes de achar que é um nome.
+
+O switch do exercício usa um padrão de lista em um texto. O texto combina
+porque é uma sequência de char:
+
+    string s = "7 mares";
+    Console.WriteLine(s is [>= '0' and <= '9', ..]);     // True
+    Console.WriteLine(s is [.., 's']);                   // True
+
+A ordem importa: "mostre" também começa com uma letra. O caso das palavras
+vem primeiro, ou o dos nomes ficaria com elas.
+
+Os records ajudam nos testes. Como dois records com os mesmos valores são
+iguais, dá para comparar a peça inteira de uma vez:
+
+    var a = new Moeda("real", 5);
+    Console.WriteLine(a == new Moeda("real", 5));     // True
+
+    record Moeda(string Nome, int Valor);
+
+Onde se erra: acrescentar uma palavra à linguagem e quebrar os programas que
+a usavam como nome. O C# resolve isso com palavras que só valem em certos
+lugares, como record e async.

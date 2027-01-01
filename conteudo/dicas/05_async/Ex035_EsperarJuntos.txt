@@ -1,0 +1,8 @@
+Para lavar três cestos em três máquinas, você liga as três e espera. O programa liga
+uma, espera acabar, e só então liga a outra.
+~
+Uma busca começa quando o método é chamado. ids.Select(Buscar) descreve as três
+chamadas, e Task.WhenAll recebe várias tarefas e devolve uma, que termina quando todas
+terminarem.
+~
+Troque as duas linhas por: int[] precos = await Task.WhenAll(ids.Select(Buscar));

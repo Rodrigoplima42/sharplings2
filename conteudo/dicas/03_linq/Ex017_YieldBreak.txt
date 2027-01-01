@@ -1,0 +1,6 @@
+Pular uma página rasgada é diferente de fechar o livro. O continue pula uma página.
+~
+Um break sairia do laço, e aqui daria certo. Mas há uma instrução própria para dizer "a
+sequência acabou", da mesma família do yield return.
+~
+A linha fica: if (valor < 0) yield break;

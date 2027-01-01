@@ -1,0 +1,25 @@
+Pilha e heap
+
+A pilha guarda as variáveis dos métodos. Quando o método termina, o espaço
+dele é liberado na hora, sem trabalho nenhum. O heap guarda os objetos, e
+quem limpa é o coletor de lixo, que de tempos em tempos procura o que ninguém
+mais usa.
+
+    Span<char> letras = stackalloc char[3];
+    letras.Fill('z');
+    Console.WriteLine(letras.ToString());     // zzz
+
+Limites do stackalloc:
+
+- A pilha é pequena, em geral de 1 a 8 MB. Reserve pouco: centenas de bytes,
+  não milhões.
+- O tamanho não deve vir de fora sem um limite. Se estourar, o programa cai,
+  e nenhum try segura.
+- Dentro de um laço, o espaço só volta quando o método termina. Reserve
+  antes do laço.
+
+O Span resultante não pode sair do método. Se você tentar devolvê-lo, o
+compilador recusa, porque a memória deixaria de existir.
+
+Onde se erra: usar para "deixar mais rápido" um método chamado três vezes. Aí
+não faz diferença nenhuma.

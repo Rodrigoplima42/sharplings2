@@ -1,0 +1,26 @@
+Testes com dados
+
+Escrever o mesmo teste várias vezes, só mudando os números, cansa e esconde o
+que importa. No xUnit, isso se faz com [Theory] e [InlineData]:
+
+    // [Theory]
+    // [InlineData(1, 1, 2)]
+    // [InlineData(2, 3, 5)]
+    // public void Somar(int a, int b, int esperado) { ... }
+
+O params no construtor deixa passar quantos valores quiser, e eles chegam em
+um array:
+
+    Console.WriteLine(Contar("a", "b", "c"));     // 3
+
+    static int Contar(params string[] itens) => itens.Length;
+
+Que casos escolher? Um comum, os das bordas (zero, vazio, negativo, o limite
+exato) e um para cada defeito que já apareceu. Um defeito consertado sem
+teste costuma voltar.
+
+Aqui os valores viajam como object e são conferidos só na hora do Invoke. Um
+[Caso("a", 1, 2)] compila e falha ao rodar.
+
+Onde se erra: gerar o valor esperado com a mesma conta que está sendo
+testada. O teste passa a concordar com o defeito. Escreva o resultado à mão.

@@ -1,0 +1,25 @@
+Condição de corrida
+
+Ler, somar e guardar são três passos. Se outra thread se mete no meio, um dos
+resultados some. Isso se chama condição de corrida, e é traiçoeira: depende
+de quem chega primeiro, então pode dar certo mil vezes e errar uma. O Sleep
+do exercício só aumenta a chance, para você ver o erro.
+
+lock usa um objeto como chave. Enquanto uma thread está dentro, as outras que
+usam o mesmo objeto esperam na porta.
+
+    var chave = new Lock();
+    int n = 0;
+    lock (chave) { n++; }
+    Console.WriteLine(n);     // 1
+
+O tipo Lock existe só para isso, desde o .NET 9, e é o recomendado. Em código
+mais antigo você verá um object, que também funciona.
+
+Todo acesso ao dado precisa usar a mesma chave, inclusive as leituras. Uma
+porta trancada não adianta se há outra aberta.
+
+Mantenha o lock curto. Enquanto alguém está dentro, os outros estão parados.
+
+Onde se erra: criar a chave dentro do método. Cada thread teria a sua, e
+nenhuma esperaria pela outra.

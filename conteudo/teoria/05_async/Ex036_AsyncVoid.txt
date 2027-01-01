@@ -1,0 +1,29 @@
+async void: quase nunca
+
+Um método async pode devolver Task<T>, Task ou void. Com Task, quem chama
+sabe quando acabou e recebe o erro, se houver. Com void, perde as duas
+coisas: o método segue sozinho, e uma exceção nele derruba o programa, sem
+que um try em volta da chamada ajude.
+
+    try
+    {
+        await Falhar();
+    }
+    catch (InvalidOperationException)
+    {
+        Console.WriteLine("peguei");     // peguei
+    }
+
+    static async Task Falhar()
+    {
+        await Task.Delay(10);
+        throw new InvalidOperationException();
+    }
+
+Se Falhar fosse async void, esse catch nunca veria a exceção.
+
+A única razão para o async void existir são os eventos, cujo tipo pede void.
+E, neles, o corpo inteiro costuma ficar dentro de um try.
+
+Onde se erra: passar uma lambda async onde se espera um Action. Ela vira
+async void sem ninguém perceber. Prefira parâmetros do tipo Func<Task>.

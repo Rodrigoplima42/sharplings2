@@ -1,0 +1,20 @@
+Achatar
+
+Select transforma cada item em um. SelectMany transforma cada item em vários
+e emenda tudo em uma sequência só.
+
+    string[] frases = ["bom dia", "até logo mais"];
+    Console.WriteLine(frases.Select(f => f.Split(' ')).Count());         // 2
+    Console.WriteLine(frases.SelectMany(f => f.Split(' ')).Count());     // 5
+
+Um segundo parâmetro deixa juntar cada filho com o pai de onde veio:
+
+    var pares = new[] { "A", "B" }
+        .SelectMany(letra => new[] { 1, 2 }, (letra, n) => $"{letra}{n}");
+    Console.WriteLine(string.Join(" ", pares));     // A1 A2 B1 B2
+
+É o equivalente a um foreach dentro de outro. Um item sem filhos não aparece
+no resultado, e isso às vezes é útil: devolver [] é um jeito de filtrar.
+
+Onde se erra: usar em textos sem querer. Uma string é uma sequência de char,
+então SelectMany(nome => nome) espalha as letras.

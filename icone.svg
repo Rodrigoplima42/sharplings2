@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="sharplings2">
+  <title>sharplings2</title>
+  <circle cx="120" cy="120" r="112" fill="#8C1626"/>
+  <circle cx="120" cy="120" r="112" fill="none" stroke="#530A15" stroke-width="6"/>
+  <!-- barbatana, com o # e um pedaço arrancado -->
+  <path d="M78 62 C84 34 104 12 148 5 C142 15 139 23 139 31 L149 35 L140 42 C142 50 148 57 158 64 Z" fill="#1D2530" stroke="#0A0E13" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M117 17 L113 37 M129 15 L125 35 M109 23 H134 M106 31 H131" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- cabeça -->
+  <path d="M120 44 C160 44 192 66 203 102 C211 130 206 170 190 204 L50 204 C34 170 29 130 37 102 C48 66 80 44 120 44 Z" fill="#303B49" stroke="#0A0E13" stroke-width="3"/>
+  <path d="M120 44 C142 44 160 50 174 61 C158 62 140 70 120 82 C100 70 82 62 66 61 C80 50 98 44 120 44 Z" fill="#1D2530"/>
+  <path d="M62 122 C50 116 42 104 40 90 M70 112 C60 106 53 96 51 84 M78 101 C70 96 65 89 63 80" fill="none" stroke="#0A0E13" stroke-width="4" stroke-linecap="round" transform="translate(8 14)"/>
+  <!-- olho -->
+  <path d="M70 75 L107 91 C102 103 82 104 74 92 Z" fill="#14090C"/>
+  <path d="M75 79 L104 91.500 C99 99 85 100 78 90 Z" fill="#FF4031"/>
+  <path d="M92 85.500 L95 97.500 L88 97 Z" fill="#2B0305"/>
+  <path d="M64 67 L110 88 L107 94 L70 79 Z" fill="#0A0E13"/>
+  <g transform="translate(240 0) scale(-1 1)">
+  <path d="M62 122 C50 116 42 104 40 90 M70 112 C60 106 53 96 51 84 M78 101 C70 96 65 89 63 80" fill="none" stroke="#0A0E13" stroke-width="4" stroke-linecap="round" transform="translate(8 14)"/>
+  <!-- olho -->
+  <path d="M70 75 L107 91 C102 103 82 104 74 92 Z" fill="#14090C"/>
+  <path d="M75 79 L104 91.500 C99 99 85 100 78 90 Z" fill="#FF4031"/>
+  <path d="M92 85.500 L95 97.500 L88 97 Z" fill="#2B0305"/>
+  <path d="M64 67 L110 88 L107 94 L70 79 Z" fill="#0A0E13"/>
+  </g>
+  <ellipse cx="90" cy="89" rx="36" ry="25" fill="#FF2A1F" opacity="0.13"/>
+  <ellipse cx="90" cy="89" rx="28" ry="20" fill="#FF2A1F" opacity="0.13"/>
+  <ellipse cx="90" cy="89" rx="21" ry="15" fill="#FF2A1F" opacity="0.13"/>
+  <ellipse cx="150" cy="89" rx="36" ry="25" fill="#FF2A1F" opacity="0.13"/>
+  <ellipse cx="150" cy="89" rx="28" ry="20" fill="#FF2A1F" opacity="0.13"/>
+  <ellipse cx="150" cy="89" rx="21" ry="15" fill="#FF2A1F" opacity="0.13"/>
+  <!-- cicatriz -->
+  <path d="M150 56 L171 112 M150 70 l10 -4 M161 101 l10 -4" stroke="#E3A9A9" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M112 99 l-5 5 M128 99 l5 5" stroke="#0A0E13" stroke-width="5" stroke-linecap="round"/>
+  <!-- boca -->
+  <path d="M52 150 C54 122 84 107 120 107 C156 107 186 122 188 150 L182 206 L58 206 Z" fill="#8C99A6"/>
+  <path d="M58 152 C60 126 88 111 120 111 C152 111 180 126 182 152 L176 214 L64 214 Z" fill="#5A0F1E"/>
+  <!-- terminal -->
+  <rect x="36" y="138" width="168" height="80" rx="12" fill="#1C2733" stroke="#46586B" stroke-width="3"/>
+  <circle cx="52" cy="151" r="3.6" fill="#FF6B5E"/><circle cx="64" cy="151" r="3.6" fill="#FFC043"/><circle cx="76" cy="151" r="3.6" fill="#3DD68C"/>
+  <path d="M54 169 l10 10 M64 169 l-10 10" stroke="#FF6B5E" stroke-width="5" stroke-linecap="round"/>
+  <path d="M78 174 H128" stroke="#5B6B7C" stroke-width="6" stroke-linecap="round"/>
+  <path d="M52 197 l6 6 l10 -12" fill="none" stroke="#3DD68C" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 197 H160" stroke="#3DD68C" stroke-width="6" stroke-linecap="round"/>
+  <!-- rachaduras da mordida -->
+  <path d="M97 147 l5 9 l-6 7 l4 8 M143 147 l-5 9 l7 6 l-3 9 M160 146 l3 8 l-4 6" fill="none" stroke="#8FA3B5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- dentes -->
+  <path d="M59 128 L69 148 L73 128 Z M72 119 L82 147 L88 119 Z M88 113 L98 147 L106 113 Z M110 111 L120 138 L130 111 Z M134 113 L142 147 L152 113 Z M152 119 L158 147 L168 119 Z M167 128 L171 148 L181 128 Z" fill="#FFFFFF" stroke="#9FB2C0" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M56 131 C64 116 90 109 120 109 C150 109 176 116 184 131" fill="none" stroke="#6E1524" stroke-width="6" stroke-linecap="round"/>
+</svg>

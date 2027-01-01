@@ -1,0 +1,7 @@
+Na lista telefônica, procura-se pelo nome para achar o número. Se alguém organizou pelo
+número, quem procura pelo nome não acha nada.
+~
+Quem usa o container pede a interface: Resolver<IMotor>. A chave do dicionário precisa
+ser aquilo que será pedido. A receita, à direita, está certa.
+~
+Troque typeof(TClasse) por typeof(TInterface), só no que está entre colchetes.

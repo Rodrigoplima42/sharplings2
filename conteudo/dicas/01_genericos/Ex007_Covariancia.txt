@@ -1,0 +1,7 @@
+Se alguém pede "uma caixa de onde saia um animal", uma de onde sai um gato resolve. O
+problema seria pôr algo dentro: alguém poderia enfiar um cachorro na caixa de gatos.
+~
+Falta a interface garantir que ninguém põe nada: T aparece só no que os métodos
+devolvem. Essa garantia é uma palavra antes do T, a mesma dos parâmetros de saída.
+~
+A linha fica: interface ICaixa<out T>

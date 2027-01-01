@@ -1,0 +1,7 @@
+Procurar "Silva" na lista de ruas não acha ninguém: a lista é outra. As classes têm {
+get; set; }, e isso tem um nome.
+~
+Um campo (field) é uma variável da classe. O que tem get e set é uma propriedade
+(property). O Type tem um método de busca para cada um.
+~
+Troque GetFields por GetProperties.

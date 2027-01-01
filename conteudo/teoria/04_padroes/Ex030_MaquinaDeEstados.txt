@@ -1,0 +1,25 @@
+Olhar vários valores de uma vez
+
+Pôr os valores em uma tupla permite combinar os padrões de todos. O _ em uma
+posição quer dizer "tanto faz":
+
+    Console.WriteLine(Jogo("pedra", "tesoura"));     // vitória
+    Console.WriteLine(Jogo("papel", "papel"));       // empate
+
+    static string Jogo(string eu, string outro) => (eu, outro) switch
+    {
+        ("pedra", "tesoura") or ("tesoura", "papel")
+            or ("papel", "pedra") => "vitória",
+        _ when eu == outro => "empate",
+        _ => "derrota",
+    };
+
+Um record também aceita essa forma, chamada de posicional, porque sabe se
+desmontar: ponto is (0, var y) serve para um record Ponto(int X, int Y).
+
+O exercício é uma máquina de estados: uma tabela de "estou aqui, aconteceu
+isto, vou para lá". Serve para pedidos, partidas, conexões... A tabela em um
+lugar só mostra de cara o que falta.
+
+Onde se erra: deixar o _ engolir um caso esquecido. Em sistemas de verdade,
+costuma ser melhor que uma transição desconhecida lance uma exceção.

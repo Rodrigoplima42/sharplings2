@@ -1,0 +1,22 @@
+O pai do Sum e do Max
+
+Aggregate recebe um valor inicial e uma função que junta o parcial com o
+próximo item. Sum, Max, Count e outros são casos dele:
+
+    int[] n = [4, 9, 2];
+    Console.WriteLine(n.Aggregate(0, (soma, x) => soma + x));       // 15
+    Console.WriteLine(n.Aggregate(0, (total, _) => total + 1));     // 3
+
+O parcial pode ser de outro tipo, o que é útil para montar coisas:
+
+    var texto = n.Aggregate("", (s, x) => s + x + ";");
+    Console.WriteLine(texto);     // 4;9;2;
+
+Sem o valor inicial, ele começa pelo primeiro item. Em uma sequência vazia,
+isso lança InvalidOperationException.
+
+Em outras linguagens, o nome é reduce ou fold.
+
+Onde se erra: usar Aggregate onde há um método com nome. n.Sum() diz o que
+faz; o Aggregate obriga quem lê a decifrar. Para textos, prefira string.Join,
+que também é mais rápido.

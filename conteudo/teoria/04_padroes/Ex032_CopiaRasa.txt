@@ -1,0 +1,23 @@
+Cópia rasa e cópia funda
+
+O with copia cada propriedade. Se ela é um número, copia o número. Se é uma
+lista, copia a referência, e as duas cópias apontam para a mesma lista. Isso
+se chama cópia rasa.
+
+    var a = new Caixa([1, 2]);
+    var b = a with { };
+    b.Itens.Add(3);
+    Console.WriteLine(a.Itens.Count);     // 3
+
+A igualdade tem a mesma pegadinha. Records comparam propriedade por
+propriedade, mas duas listas só são iguais se forem o mesmo objeto:
+
+    Console.WriteLine(new Caixa([1]) == new Caixa([1]));     // False
+
+    record Caixa(List<int> Itens);
+
+A saída mais segura é usar no record uma coleção que não muda, como
+ImmutableArray ou IReadOnlyList. Sem Add, não há como estragar a do outro.
+
+Onde se erra: achar que record é imutável por dentro. Só as propriedades não
+podem ser trocadas; os objetos dentro delas podem mudar.

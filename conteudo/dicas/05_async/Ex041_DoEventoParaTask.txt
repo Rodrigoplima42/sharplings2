@@ -1,0 +1,8 @@
+O método responde "zero" antes de saber a resposta. Melhor seria entregar um envelope
+vazio, e pôr o papel dentro quando o sensor falar.
+~
+O envelope é new TaskCompletionSource<int>(). Quem espera recebe a propriedade Task
+dele. Quem cumpre chama TrySetResult(valor).
+~
+Crie a promessa na primeira linha, chame promessa.TrySetResult(v) no evento e devolva
+promessa.Task.

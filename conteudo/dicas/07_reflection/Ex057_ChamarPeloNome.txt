@@ -1,0 +1,6 @@
+"Abra a porta!" Qual porta? A ordem está clara, mas falta dizer a quem ela se aplica.
+~
+O primeiro argumento do Invoke é o objeto dono do método. O null só serve para métodos
+static, que não têm dono.
+~
+Troque null por alvo.

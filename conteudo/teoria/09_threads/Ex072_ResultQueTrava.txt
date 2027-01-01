@@ -1,0 +1,29 @@
+Por que evitar .Result e .Wait()
+
+Os dois param a thread até a tarefa terminar. Há dois problemas nisso.
+
+O primeiro é o deste exercício. Em telas, o await volta para a mesma thread,
+que é a única que pode mexer nos botões. Se ela está bloqueada, os dois lados
+se esperam para sempre. Em um programa de terminal não há essa thread
+especial, então o defeito não aparece, até o código ir parar em uma tela.
+
+O segundo é o desperdício: em um servidor, cada thread parada é um cliente a
+menos atendido.
+
+E os erros vêm embrulhados:
+
+    Task t = Task.FromException(new FormatException());
+    try { t.Wait(); }
+    catch (AggregateException e)
+    {
+        Console.WriteLine(e.InnerException is FormatException);     // True
+    }
+
+A regra é usar await de ponta a ponta: se um método espera, quem o chama
+também espera, até o Main. Dizem que o async é contagioso.
+
+Em bibliotecas, há quem escreva ConfigureAwait(false), que dispensa voltar
+para a thread original.
+
+Onde se erra: usar .Result "só desta vez", para não mudar a assinatura de um
+método.

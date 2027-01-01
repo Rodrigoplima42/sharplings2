@@ -1,0 +1,6 @@
+Você tem duas sacolas de compras e quer tudo em cima da mesa. O Select põe as sacolas na
+mesa, ainda fechadas.
+~
+O método que abre as sacolas tem quase o mesmo nome: selecionar muitos de cada um.
+~
+Troque Select por SelectMany.

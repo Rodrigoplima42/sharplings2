@@ -1,0 +1,18 @@
+Join externo
+
+LeftJoin mantém todos os itens da esquerda. Quando não há par, o lado direito
+chega como null (ou como o default do tipo, se for um struct). RightJoin é o
+espelho.
+
+    string[] turma = ["Ana", "Beto"];
+    (string Aluno, string Nota)[] notas = [("Ana", "dez")];
+    var linhas = turma.LeftJoin(notas, a => a, n => n.Aluno,
+        (a, n) => $"{a}={n.Nota ?? "faltou"}");
+    Console.WriteLine(string.Join(" ", linhas));     // Ana=dez Beto=faltou
+
+Os dois são novos, do .NET 10. Em código mais antigo, você vai encontrar o
+mesmo efeito feito com GroupJoin, SelectMany e DefaultIfEmpty, uma receita
+que quase todo mundo precisa copiar de algum lugar.
+
+Onde se erra: esquecer que o par pode não existir. O ? em compra?.Valor é o
+que evita a NullReferenceException.

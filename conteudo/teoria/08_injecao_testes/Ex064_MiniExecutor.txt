@@ -1,0 +1,25 @@
+Como funciona um framework de testes
+
+Você juntou três coisas dos exercícios anteriores: atributos para marcar,
+reflection para achar e um try em volta de cada chamada. O xUnit e o NUnit
+fazem isso, com muito mais conforto.
+
+A InnerException guarda a causa. Ao trocar uma exceção por outra mais clara,
+passe a original adiante, para não perder a pista:
+
+    try
+    {
+        try { int.Parse("dez"); }
+        catch (FormatException e) { throw new Exception("idade inválida", e); }
+    }
+    catch (Exception e)
+    {
+        Console.WriteLine(e.Message);                         // idade inválida
+        Console.WriteLine(e.InnerException!.GetType().Name);  // FormatException
+    }
+
+Um teste costuma ter três partes: preparar, agir e conferir. O xUnit cria um
+objeto novo da classe para cada teste, para que um não estrague o outro.
+
+Onde se erra: testes que dependem da ordem. Cada um precisa funcionar
+sozinho.

@@ -1,0 +1,7 @@
+Algumas máquinas ligam só de apertar o botão; outras pedem ajustes antes. O método só
+sabe apertar o botão, então precisa exigir máquinas do primeiro tipo.
+~
+Essa exigência também é um where. Só que, no lugar do nome de uma interface, vai a
+própria ideia de "dá para usar new sem nada entre os parênteses".
+~
+Acrescente no fim da linha: where T : new()

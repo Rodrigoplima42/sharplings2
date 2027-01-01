@@ -1,0 +1,25 @@
+Threads
+
+Start põe a função para rodar em paralelo e volta na hora. Join espera ela
+terminar.
+
+    string dito = "";
+    var t = new Thread(() => dito = "oi");
+    t.Start();
+    t.Join();
+    Console.WriteLine(dito);     // oi
+
+Cada thread tem a sua pilha, mas todas dividem o heap e as variáveis
+capturadas. É prático, e é também a origem de todos os problemas dos
+próximos exercícios.
+
+Task e Thread são coisas diferentes. Uma Task é uma promessa de resultado, e
+pode nem usar uma thread enquanto espera. Hoje, quase nunca se cria uma
+Thread na mão: Task.Run usa uma emprestada de um grupo já pronto, e dá para
+esperar com await.
+
+    int n = await Task.Run(() => 6 * 7);
+    Console.WriteLine(n);     // 42
+
+Onde se erra: usar Thread.Sleep em vez de Join, torcendo para dar tempo. Em um
+dia de computador ocupado, não dá.

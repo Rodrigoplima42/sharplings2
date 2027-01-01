@@ -1,0 +1,7 @@
+O método promete "uma lista, quando estiver pronta", mas trabalha como uma torneira:
+solta uma medida por vez.
+~
+Com yield, um método comum devolve IEnumerable<int>. A versão que também sabe esperar
+tem Async no meio do nome.
+~
+Troque Task<List<int>> por IAsyncEnumerable<int>.

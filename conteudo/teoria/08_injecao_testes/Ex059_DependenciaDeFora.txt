@@ -1,0 +1,27 @@
+Injeção de dependência
+
+O nome assusta, mas a ideia cabe em uma frase: em vez de criar o que precisa,
+a classe pede no construtor.
+
+    var loja = new Loja(new SemDesconto());
+    Console.WriteLine(loja.Total(100));     // 100
+
+    interface IDesconto { int Aplicar(int valor); }
+    class SemDesconto : IDesconto { public int Aplicar(int v) => v; }
+    class Metade : IDesconto { public int Aplicar(int v) => v / 2; }
+
+    class Loja(IDesconto desconto)
+    {
+        public int Total(int valor) => desconto.Aplicar(valor);
+    }
+
+Trocar o desconto não exige mexer na Loja. E o construtor vira uma lista
+honesta do que a classe precisa para funcionar.
+
+Vale a pena para o que toca o mundo de fora: relógio, arquivos, rede, banco,
+sorteio. São as coisas que mudam sozinhas e atrapalham os testes.
+
+Para o relógio, o .NET já tem uma peça pronta, o TimeProvider.
+
+Onde se erra: criar uma interface para tudo. Uma classe que só faz contas
+pode ser usada direto.

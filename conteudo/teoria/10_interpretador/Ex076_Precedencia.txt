@@ -1,0 +1,25 @@
+Um método para cada nível
+
+Esta técnica se chama descida recursiva. Cada nível de prioridade tem um
+método, e cada um pede as suas partes ao nível de baixo:
+
+- Soma: produtos separados por + ou -
+- Produto: valores separados por *
+- Valor: um número, ou uma Soma inteira entre parênteses
+
+Como Soma pede Produtos, uma multiplicação já chega pronta, em um bloco só. A
+prioridade não é uma regra à parte: sai da ordem em que os métodos se chamam.
+
+O C# segue a mesma ordem, com mais de dez níveis:
+
+    Console.WriteLine(2 + 3 * 4);              // 14
+    Console.WriteLine(1 + 1 == 2 && !false);   // True
+
+O while faz as contas se juntarem pela esquerda, e por isso 10 - 2 - 3 é
+(10 - 2) - 3. Com recursão no lugar do while, daria 10 - (2 - 3).
+
+E os parênteses são o truque mais bonito: Valor chama Soma de novo, e assim a
+gramática dá a volta e aceita qualquer profundidade.
+
+Onde se erra: esquecer de avançar em algum caminho. O leitor fica parado na
+mesma peça, e o programa não acaba.

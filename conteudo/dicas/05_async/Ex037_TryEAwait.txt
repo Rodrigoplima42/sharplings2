@@ -1,0 +1,7 @@
+A rede do trapezista só serve se estiver embaixo na hora da queda. Aqui, a queda
+acontece quando a rede já foi recolhida.
+~
+A exceção de uma tarefa aparece na linha do await, e não na da chamada. Então é o await
+que precisa estar dentro do try.
+~
+Dentro do try, escreva return await Baixar(); e apague a variável tarefa e a última linha.

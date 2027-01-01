@@ -1,0 +1,7 @@
+Você tem a receita do bolo, e não o bolo. Cada pessoa que pede um pedaço faz você assar
+tudo outra vez.
+~
+O Select devolve a receita. No sharplings, um método punha a receita em prática na hora
+e guardava o resultado em uma lista.
+~
+Acrescente .ToList() no fim da linha.

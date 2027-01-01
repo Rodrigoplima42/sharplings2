@@ -1,0 +1,8 @@
+"Traga o livro" confunde quem encontra três na estante. O certo é "traga os livros", e
+cuidar de um por vez.
+~
+O método GetCustomAttribute tem um irmão no plural, que devolve uma sequência. Com ela,
+um foreach resolve.
+~
+Use foreach (var caso in metodo.GetCustomAttributes<CasoAttribute>()) e ponha o Invoke e
+o rodados++ dentro das chaves.

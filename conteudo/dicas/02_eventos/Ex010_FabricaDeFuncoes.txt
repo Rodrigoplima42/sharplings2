@@ -1,0 +1,7 @@
+Uma fábrica de carimbos recebe o desenho e entrega um carimbo com ele. Esta fábrica
+ignora o pedido e entrega sempre o mesmo.
+~
+Uma lambda pode usar as variáveis que estão em volta dela, inclusive os parâmetros do
+método. Ela as leva junto quando sai.
+~
+Troque o 2 por fator.

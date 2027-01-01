@@ -1,0 +1,7 @@
+"Qual é a maior altura da turma?" e "Quem é a pessoa mais alta?" são perguntas
+diferentes. O programa fez a primeira e queria a segunda.
+~
+O método que responde "quem" tem o nome do Max com um By no fim: o maior segundo um
+critério.
+~
+Troque Max por MaxBy.

@@ -1,0 +1,26 @@
+Escolher pelo tipo
+
+Um padrão de tipo pergunta "você é um destes?" e, se for, já entrega o objeto
+convertido em uma variável nova:
+
+    object coisa = "tubarão";
+    if (coisa is string s) Console.WriteLine(s.Length);     // 7
+
+No switch, dá para acrescentar uma condição com when:
+
+    Console.WriteLine(Falar(-4));     // negativo
+
+    static string Falar(object x) => x switch
+    {
+        int n when n < 0 => "negativo",
+        int => "número",
+        string => "texto",
+        _ => "outra coisa",
+    };
+
+Switch ou método virtual? Se as formas são poucas e fixas e as operações vão
+crescendo, o switch deixa cada operação em um lugar só. Se vão surgindo
+formas novas, é melhor cada uma trazer o seu método Area.
+
+Onde se erra: pôr um caso com when depois do mesmo tipo sem when. Vale a
+mesma regra: o geral esconde o específico.

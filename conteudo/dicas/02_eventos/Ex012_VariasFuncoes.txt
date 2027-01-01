@@ -1,0 +1,7 @@
+Trocar a lista de convidados por outra é diferente de acrescentar um nome a ela. O sinal
+usado aqui troca.
+~
+Um delegate aceita mais de uma função. Elas se juntam com o mesmo sinal que soma um
+valor a uma variável, como em total += 5.
+~
+Troque o = por +=.

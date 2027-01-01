@@ -1,0 +1,7 @@
+O caixa é honesto, mas você pergunta o saldo, sai, faz a conta na calçada e volta para
+mandar gravar. Outra pessoa pode ter passado por ali nesse meio-tempo.
+~
+Peça ao dicionário que faça a conta. AddOrUpdate recebe a chave, o valor para quando ela
+ainda não existe e uma função que transforma o valor atual no novo.
+~
+Troque as três linhas por: contagem.AddOrUpdate("mar", 1, (_, atual) => atual + 1);

@@ -1,0 +1,25 @@
+Matemática genérica
+
+Por muito tempo, um método como Somar precisava de uma versão para cada tipo
+de número. O +, afinal, é um operador static, e uma interface não podia
+exigir nada static.
+
+Hoje pode. INumber<T> usa membros static abstract, e por isso o T.Zero, com
+o nome do tipo antes do ponto, funciona:
+
+    Console.WriteLine(Dobro(21));       // 42
+    Console.WriteLine(Dobro(0.5m));     // 1,0
+
+    static T Dobro<T>(T n) where T : System.Numerics.INumber<T> => n + n;
+
+Suas interfaces também podem fazer isso:
+
+    interface IForma
+    {
+        static abstract string Nome { get; }
+    }
+
+Quem recebe um T : IForma pode então perguntar T.Nome, sem objeto nenhum.
+
+Onde se erra: escrever total = 0. O número 0 é um int, e T pode ser outro
+tipo. Use T.Zero, ou T.CreateChecked(0) para converter um número qualquer.

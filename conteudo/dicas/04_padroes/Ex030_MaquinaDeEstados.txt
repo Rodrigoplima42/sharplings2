@@ -1,0 +1,7 @@
+Cada linha é uma frase: "se está assim e fazem isto, fica assim". Falta a frase de quem
+está fechada e é trancada.
+~
+A linha tem três textos: o estado atual e a ação, dentro dos parênteses, e o estado novo
+depois da seta.
+~
+Acrescente: ("fechada", "trancar") => "trancada",

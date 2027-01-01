@@ -1,0 +1,27 @@
+Onde a exceção aparece
+
+Quando um método async lança uma exceção, ela não sai na hora: fica guardada
+na Task. É o await que a retira de lá e a lança de novo.
+
+    Task tarefa = Falhar();
+    Console.WriteLine("ainda não caiu");     // ainda não caiu
+    try { await tarefa; }
+    catch (FormatException) { Console.WriteLine("agora sim"); }     // agora sim
+
+    static async Task Falhar()
+    {
+        await Task.Yield();
+        throw new FormatException();
+    }
+
+Isso vale até se a exceção vier na primeira linha do método, antes de
+qualquer await.
+
+Por isso return Baixar() e return await Baixar() são diferentes dentro de um
+try ou de um using. Sem await, o método sai do bloco com a tarefa ainda no
+meio do caminho. Fora desses blocos, tanto faz.
+
+Uma tarefa que falha e que ninguém espera é pior ainda: o erro some, sem
+deixar rastro.
+
+Onde se erra: pôr o try em volta da chamada e o await em outro lugar.

@@ -1,0 +1,7 @@
+Um armário com uma vaga por letra não serve quando há dois nomes com A. É preciso um
+armário com gavetas.
+~
+O LINQ tem um método irmão do ToDictionary, que recebe a mesma função e devolve gavetas.
+O enunciado diz o nome do que ele cria.
+~
+Troque ToDictionary por ToLookup.

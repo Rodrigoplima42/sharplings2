@@ -1,0 +1,6 @@
+Desligar o telefone é instantâneo; despedir-se antes leva um tempo. O using só sabe
+desligar.
+~
+É o mesmo que aconteceu com o foreach: uma palavra na frente ensina a esperar.
+~
+Escreva await antes do using.

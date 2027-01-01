@@ -1,0 +1,24 @@
+Como uma linguagem lê o seu código
+
+Um interpretador trabalha em etapas:
+
+1. Separar o texto em peças. (Este exercício e o próximo.)
+2. Montar uma árvore com o significado.
+3. Percorrer a árvore e fazer o que ela diz.
+
+O compilador do C# começa do mesmo jeito. A primeira etapa se chama análise
+léxica, e as peças se chamam tokens.
+
+A técnica é a de dois dedos: um marca onde a peça começa, o outro anda até
+ela acabar. O pedaço entre os dois é a peça.
+
+    string s = "42abc";
+    int fim = 0;
+    while (fim < s.Length && char.IsDigit(s[fim])) fim++;
+    Console.WriteLine(s[..fim]);     // 42
+
+Uma expressão regular faria o mesmo trabalho em uma linha, e é o que vamos
+usar no último exercício.
+
+Onde se erra: esquecer o i < codigo.Length. Quando o texto termina em um
+número, o programa pede um caractere que não existe.

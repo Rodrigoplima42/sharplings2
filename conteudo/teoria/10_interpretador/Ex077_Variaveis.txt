@@ -1,0 +1,29 @@
+Guardar é executar, usar é calcular
+
+A linguagem tem duas espécies de coisas. Uma expressão tem um valor, como
+x + 1. Um comando faz algo, como guardar em x. O C# tem a mesma divisão, e
+por isso ele reclama de uma linha que só diz x + 1;.
+
+As variáveis são um dicionário. Uma linguagem com funções teria um dicionário
+para cada chamada, um em cima do outro, e é daí que vem a ideia de escopo.
+
+Uma exceção própria separa os defeitos do programa de quem usa a linguagem
+dos defeitos do interpretador:
+
+    try
+    {
+        throw new ErroDaReceita("faltou o sal");
+    }
+    catch (ErroDaReceita e)
+    {
+        Console.WriteLine(e.Message);     // faltou o sal
+    }
+
+    class ErroDaReceita(string mensagem) : Exception(mensagem);
+
+Algumas linguagens escolhem o silêncio. No JavaScript, ler uma propriedade
+que não existe dá undefined; no Lua, um nome desconhecido vale nil. O erro
+aparece mais tarde, longe da causa.
+
+Onde se erra: capturar Exception em geral para mostrar o erro ao usuário. Os
+defeitos do próprio interpretador ficariam escondidos.

@@ -1,0 +1,7 @@
+Você pediu a alguém para buscar o pão e, no mesmo segundo, abriu o saco. Ainda está
+vazio: a pessoa nem saiu de casa.
+~
+A Thread tem um método que faz quem chama esperar até ela acabar. O nome é "juntar-se",
+em inglês.
+~
+Depois do Start: ajudante.Join();

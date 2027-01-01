@@ -1,0 +1,7 @@
+Antes de falar ao telefone, você confere se alguém atendeu. O termômetro fala sem
+conferir.
+~
+Você já conhece o ?. , que só continua se houver algo à esquerda. Ele precisa de um nome
+de método depois do ponto, e todo delegate tem um método que o chama: Invoke.
+~
+A linha fica: Mudou?.Invoke(valor);

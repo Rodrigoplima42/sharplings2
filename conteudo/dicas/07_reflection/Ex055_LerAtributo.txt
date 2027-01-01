@@ -1,0 +1,7 @@
+A etiqueta está colada no pote, mas ninguém a lê: todos olham só para o pote. Falta
+procurar a etiqueta e, se não houver, usar o nome.
+~
+propriedade.GetCustomAttribute<Tipo>() devolve a etiqueta daquele tipo, ou null. Para o
+caso do null, você conhece o ?. e o ?? .
+~
+Devolva: propriedade.GetCustomAttribute<RotuloAttribute>()?.Texto ?? propriedade.Name

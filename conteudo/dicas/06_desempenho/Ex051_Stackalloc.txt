@@ -1,0 +1,7 @@
+Para uma conta rápida, você usa um canto da folha que já está na mesa, em vez de comprar
+um caderno novo a cada conta.
+~
+Existe uma palavra que ocupa o lugar do new e reserva espaço na pilha: pilha e alocar,
+em inglês, uma grudada na outra.
+~
+Troque new por stackalloc.

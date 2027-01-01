@@ -1,0 +1,28 @@
+Atributos
+
+Um atributo é uma classe que herda de Attribute. Ao usá-lo entre colchetes,
+o final Attribute do nome pode ser omitido.
+
+    using System.Reflection;
+
+    var obs = typeof(Motor).GetCustomAttribute<NotaAttribute>();
+    Console.WriteLine(obs?.Texto);     // revisar em junho
+
+    [Nota("revisar em junho")]
+    class Motor;
+
+    class NotaAttribute(string texto) : Attribute
+    {
+        public string Texto => texto;
+    }
+
+Alguns são lidos pelo compilador, como [Obsolete], que faz o uso virar
+aviso. Outros, por bibliotecas: [JsonPropertyName] muda o nome no JSON, e
+[Fact] marca um teste no xUnit. Todos seguem a mesma ideia: a informação fica
+ao lado do código, e outra parte do programa decide o que fazer com ela.
+
+Os argumentos precisam ser fixos: números, textos, typeof. Uma variável não
+serve.
+
+Onde se erra: achar que o atributo age sozinho. Se ninguém o procura, ele é
+só um enfeite.

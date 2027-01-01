@@ -1,0 +1,24 @@
+Dividir um laço
+
+Parallel.For serve para contas pesadas e independentes. Ele escolhe quantas
+threads usar, conforme os núcleos do computador, e só volta quando todas as
+voltas acabaram.
+
+    int[] dobro = new int[4];
+    Parallel.For(0, 4, i => dobro[i] = i * 2);
+    Console.WriteLine(string.Join(" ", dobro));     // 0 2 4 6
+
+Cada posição de um array é uma variável diferente, então escrever cada volta
+na sua é seguro, sem lock. Um List.Add não é: ele mexe em um contador que é
+de todos.
+
+O LINQ também sabe se dividir, com AsParallel. O AsOrdered mantém a ordem:
+
+    var r = new[] { 1, 2, 3 }.AsParallel().AsOrdered().Select(n => n * n);
+    Console.WriteLine(string.Join(" ", r));     // 1 4 9
+
+Dividir tem um custo. Em um laço curto, com contas simples, a versão paralela
+costuma ser mais lenta.
+
+Onde se erra: usar Parallel para esperar a rede. As threads ficariam paradas.
+Para isso, é o WhenAll.

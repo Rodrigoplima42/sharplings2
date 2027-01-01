@@ -1,0 +1,7 @@
+Na chamada da escola, quem faltou também está na lista, só que marcado. O Join apaga da
+lista quem faltou.
+~
+Quem não pode sumir é a sequência da esquerda, a dos clientes. Existe uma variação do
+Join com esse lado no nome, em inglês.
+~
+Troque Join por LeftJoin.

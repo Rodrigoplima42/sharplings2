@@ -1,0 +1,24 @@
+Boxing
+
+Um int ou um struct vive direto na variável. object e interfaces, porém, são
+referências, e uma referência precisa apontar para um objeto. A conversão cria
+esse objeto e copia o valor para dentro. É o boxing.
+
+    int n = 5;
+    object caixa = n;
+    n = 9;
+    Console.WriteLine(caixa);          // 5
+    Console.WriteLine((int)caixa);     // 5
+
+O preço de um só é pequeno. Em um laço de um milhão, são um milhão de objetos
+para o coletor de lixo recolher.
+
+Um genérico não embrulha: para cada struct, o .NET gera uma versão do método
+sob medida. É por isso que List<int> é tão melhor que a antiga ArrayList, que
+guardava object.
+
+O Teste.NaoAloca roda a ação e confere quantos bytes foram criados. Não mede
+o tempo, que varia com o computador.
+
+Onde se erra: comparar structs com Equals(object). Um struct comum não assina
+IEquatable<T>, e cada comparação embrulha. Um record struct já assina.

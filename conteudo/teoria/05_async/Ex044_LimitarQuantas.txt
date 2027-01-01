@@ -1,0 +1,31 @@
+O semáforo
+
+SemaphoreSlim guarda uma quantidade de fichas. WaitAsync pega uma, ou espera
+até haver. Release devolve.
+
+    var vagas = new SemaphoreSlim(1);
+    await vagas.WaitAsync();
+    Console.WriteLine(vagas.CurrentCount);     // 0
+    vagas.Release();
+    Console.WriteLine(vagas.CurrentCount);     // 1
+
+Com uma ficha só, ele garante que um trecho tenha uma tarefa por vez. É o
+substituto do lock quando há um await no meio, porque o lock não permite.
+
+O try com finally não é enfeite. Se o download falhar e a ficha não voltar,
+sobra uma a menos, até não sobrar nenhuma, e o programa para sem dizer por
+quê.
+
+Quando os itens já estão em uma lista, há um atalho que limita sozinho:
+
+    int n = 0;
+    var opcoes = new ParallelOptions { MaxDegreeOfParallelism = 2 };
+    await Parallel.ForEachAsync([1, 2, 3], opcoes, async (id, token) =>
+    {
+        await Task.Delay(5, token);
+        Interlocked.Increment(ref n);
+    });
+    Console.WriteLine(n);     // 3
+
+Onde se erra: pôr o WaitAsync dentro do try. Se ele for cancelado, o finally
+devolve uma ficha que ninguém pegou.

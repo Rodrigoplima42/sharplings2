@@ -1,0 +1,7 @@
+Em uma esteira que às vezes fica vazia, você precisa aceitar esperar pelo próximo
+pacote. O foreach comum exige que ele já esteja lá.
+~
+A palavra que quer dizer "espere" você já conhece. Aqui ela vai antes do foreach, e vale
+para cada item.
+~
+Escreva await antes do foreach.

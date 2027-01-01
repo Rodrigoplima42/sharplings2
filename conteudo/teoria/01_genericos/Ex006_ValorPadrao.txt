@@ -1,0 +1,21 @@
+default: tudo zerado
+
+default é o valor que um tipo tem com todos os bits em zero:
+
+    Console.WriteLine(default(int));                  // 0
+    Console.WriteLine(default(bool));                 // False
+    Console.WriteLine(default(string) == null);       // True
+    Console.WriteLine(new List<int>().FirstOrDefault());    // 0
+
+É também o que enche um array recém-criado. Quando o tipo já está claro,
+basta escrever default, sem os parênteses.
+
+O FirstOrDefault do LINQ faz exatamente o que você consertou aqui, e daí vem
+o nome dele.
+
+O ? em T? avisa que o resultado pode ser vazio. Com um T sem restrição, ele
+é só um aviso: para int, T? continua sendo int, e não int?.
+
+Onde se erra: não conseguir distinguir "achei um zero" de "não achei nada".
+Se isso importa, siga o jeito do TryGetValue: devolva um bool e entregue o
+valor por um parâmetro out.

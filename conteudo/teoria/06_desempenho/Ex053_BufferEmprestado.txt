@@ -1,0 +1,27 @@
+Emprestar em vez de criar
+
+O ArrayPool guarda arrays usados. Rent empresta um, e Return devolve. Em um
+servidor que atende milhares de pedidos, isso poupa muito trabalho ao coletor
+de lixo.
+
+    using System.Buffers;
+
+    char[] b = ArrayPool<char>.Shared.Rent(100);
+    Console.WriteLine(b.Length >= 100);     // True
+    ArrayPool<char>.Shared.Return(b);
+
+Três cuidados:
+
+- O tamanho pode ser maior do que o pedido. Guarde o que você pediu.
+- O conteúdo pode ser lixo de quem usou antes. Limpe, ou só leia o que
+  escreveu.
+- Depois do Return, não toque mais no array. Outro já pode estar com ele, e
+  o defeito aparece longe dali.
+
+Se o array tinha algo sigiloso, devolva com clearArray: true.
+
+Em ordem de preferência: primeiro escreva simples. Se medir e a memória for o
+problema, tente Span. Só depois pense em emprestar arrays.
+
+Onde se erra: devolver o mesmo array duas vezes. Ele pode ser emprestado a
+dois ao mesmo tempo.

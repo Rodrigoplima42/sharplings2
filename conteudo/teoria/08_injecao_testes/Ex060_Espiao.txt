@@ -1,0 +1,31 @@
+Dublês de teste
+
+Como no cinema, o dublê entra no lugar do ator nas cenas perigosas. Há dois
+usos principais:
+
+- Dar uma resposta combinada, como o RelogioParado. É chamado de stub.
+- Anotar o que foi pedido, para conferir depois. É o espião, ou mock.
+
+    var moeda = new MoedaViciada();
+    Console.WriteLine(Jogar(moeda));     // ganhou
+    Console.WriteLine(moeda.Vezes);      // 1
+
+    static string Jogar(IMoeda m) => m.DeuCara() ? "ganhou" : "perdeu";
+
+    interface IMoeda { bool DeuCara(); }
+
+    class MoedaViciada : IMoeda
+    {
+        public int Vezes { get; private set; }
+        public bool DeuCara()
+        {
+            Vezes++;
+            return true;
+        }
+    }
+
+Existem bibliotecas que criam dublês sozinhas, como o NSubstitute e o Moq. À
+mão, são poucas linhas, e quem lê o teste entende tudo.
+
+Onde se erra: conferir cada chamada interna. O teste passa a quebrar a cada
+arrumação do código. Confira o que importa para quem usa.

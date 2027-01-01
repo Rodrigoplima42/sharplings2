@@ -1,0 +1,24 @@
+Um contrato, muitos tipos
+
+Uma interface genérica é um molde de contratos. IConversor<string, int> e
+IConversor<int, string> são dois contratos diferentes, e a mesma classe pode
+até assinar os dois.
+
+Você já usa várias do .NET: IEnumerable<T>, IComparable<T>, IEquatable<T>. A
+de comparação é a que faz o Sort funcionar com os seus tipos:
+
+    List<Carta> mao = [new(9), new(2)];
+    mao.Sort();
+    Console.WriteLine(mao[0].Valor);     // 2
+
+    class Carta(int valor) : IComparable<Carta>
+    {
+        public int Valor => valor;
+        public int CompareTo(Carta? outra) => valor.CompareTo(outra?.Valor);
+    }
+
+Quando há mais de um tipo em aberto, o costume é dar nomes que comecem com T
+e digam o papel: TChave, TValor, TEntrada.
+
+Onde se erra: assinar com T, como em class Leitor : IConversor<T, int>, sem
+que a classe também declare <T>. Ou o tipo é concreto, ou a classe é genérica.

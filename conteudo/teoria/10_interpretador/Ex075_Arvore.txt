@@ -1,0 +1,33 @@
+A árvore de sintaxe
+
+Uma árvore mostra o que pertence a quê, sem precisar de parênteses. Quem está
+mais fundo é calculado antes.
+
+  +
+ / \
+2   *
+   / \
+  3   4
+
+Records para os nós e um switch para percorrer combinam muito bem. A mesma
+árvore serve para outras tarefas; esta conta quantos números há nela:
+
+    var arvore = new Soma(new Num(1), new Soma(new Num(2), new Num(3)));
+    Console.WriteLine(Contar(arvore));     // 3
+
+    static int Contar(No no) => no switch
+    {
+        Num => 1,
+        Soma(var a, var b) => Contar(a) + Contar(b),
+        _ => 0,
+    };
+
+    abstract record No;
+    record Num(int Valor) : No;
+    record Soma(No A, No B) : No;
+
+O compilador do C# também monta árvores, e elas são públicas: a biblioteca
+Roslyn as entrega, e é com ela que o editor sublinha erros e sugere consertos.
+
+Onde se erra: calcular na hora de montar. Separar as duas etapas é o que
+permite, mais tarde, repetir um pedaço da árvore em um laço.

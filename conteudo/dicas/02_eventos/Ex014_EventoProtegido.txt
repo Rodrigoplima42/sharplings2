@@ -1,0 +1,6 @@
+Quem quer receber um jornal entra na lista de assinantes. Não rasga a lista e escreve
+uma nova só com o próprio nome.
+~
+Você já somou uma função a outras no exercício da sirene. O sinal é o mesmo.
+~
+Troque o = por +=.

@@ -1,0 +1,6 @@
+Quem lê "120" não para no 1. Continua enquanto houver algarismos, e só então diz o número.
+~
+O trecho das letras, logo acima, já faz isso: um while anda enquanto o próximo caractere
+for do mesmo tipo e o texto não tiver acabado.
+~
+Troque o i++ por: while (i < codigo.Length && char.IsDigit(codigo[i])) i++;

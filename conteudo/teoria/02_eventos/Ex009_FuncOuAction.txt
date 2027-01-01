@@ -1,0 +1,22 @@
+Funções como valores
+
+Um delegate é um tipo cujos valores são funções. Dá para guardar uma função
+em uma variável, passá-la adiante e chamá-la depois:
+
+    Func<int, int, int> soma = (a, b) => a + b;
+    Action<string> gritar = s => Console.WriteLine(s.ToUpper());
+    Predicate<int> par = n => n % 2 == 0;
+
+    Console.WriteLine(soma(2, 3));     // 5
+    Console.WriteLine(par(7));         // False
+
+Func e Action cobrem quase tudo, e por isso raramente é preciso criar o
+próprio. Quando o nome ajuda a entender, dá para declarar um:
+
+    delegate decimal CalculoDeFrete(decimal peso, string cidade);
+
+Também dá para passar um método que já existe, só pelo nome, sem parênteses.
+Com parênteses você o chamaria.
+
+Onde se erra: trocar a ordem dos tipos no Func. O que sai é sempre o último,
+e um Func com um tipo só, como Func<int>, não recebe nada.

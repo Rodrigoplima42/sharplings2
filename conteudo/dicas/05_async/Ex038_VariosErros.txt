@@ -1,0 +1,8 @@
+O mensageiro traz só a primeira má notícia, mas deixou o relatório completo na mesa. A
+mesa é a variável todas.
+~
+todas.Exception é uma AggregateException, um pacote de exceções. A propriedade
+InnerExceptions dela é uma lista, que se percorre com foreach.
+~
+Dentro do catch: foreach (var erro in todas.Exception!.InnerExceptions)
+motivos.Add(erro.Message);

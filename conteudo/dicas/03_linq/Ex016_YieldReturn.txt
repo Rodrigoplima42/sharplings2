@@ -1,0 +1,6 @@
+Um garçom que traz um prato por vez e volta para a cozinha é diferente de um que entrega
+o prato e vai para casa. O return vai para casa.
+~
+Falta uma palavra antes do return, que o transforma em "entregue este e aguarde".
+~
+A linha fica: yield return n;

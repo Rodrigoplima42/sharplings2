@@ -1,0 +1,22 @@
+Dicionário, Lookup ou GroupBy
+
+Os três partem de uma função que dá a chave:
+
+- ToDictionary: um item por chave. Repetiu, lança ArgumentException.
+- ToLookup: vários itens por chave, prontos para consultar.
+- GroupBy: vários por chave, mas para percorrer, e preguiçoso.
+
+    int[] n = [1, 2, 3, 4, 5];
+    var paridade = n.ToLookup(x => x % 2 == 0 ? "par" : "ímpar");
+    Console.WriteLine(paridade["ímpar"].Count());     // 3
+    Console.WriteLine(paridade["zero"].Count());      // 0
+
+A última linha mostra outra vantagem: uma chave que não existe devolve uma
+sequência vazia, em vez de lançar KeyNotFoundException.
+
+O Lookup não muda depois de pronto. Se você precisa acrescentar itens aos
+poucos, use um Dictionary<TChave, List<TValor>>.
+
+Onde se erra: usar ToDictionary em dados que "nunca se repetem", até o dia
+em que se repetem. A exceção é um bom aviso: não a esconda com GroupBy sem
+pensar se a repetição era mesmo esperada.

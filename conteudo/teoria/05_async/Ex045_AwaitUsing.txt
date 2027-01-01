@@ -1,0 +1,28 @@
+Limpar de forma assíncrona
+
+O using chama Dispose no fim do bloco. O await using chama DisposeAsync e
+espera. Ele serve para o que tem algo a fazer antes de fechar: gravar o resto
+de um arquivo, avisar um servidor, terminar uma transação.
+
+    await using (var caixa = new Caixa())
+    {
+        Console.WriteLine("usando");     // usando
+    }
+    Console.WriteLine("depois");         // depois
+
+    class Caixa : IAsyncDisposable
+    {
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+    }
+
+Como no using, a limpeza acontece mesmo que o bloco termine por uma exceção.
+
+O ValueTask é parente da Task. Evita criar um objeto quando a resposta já
+está pronta, o que é comum em limpezas. Só não dá para esperar por ele duas
+vezes. Nos seus métodos, comece com Task.
+
+Várias classes do .NET assinam as duas interfaces, como FileStream. Dentro de
+um método async, prefira await using.
+
+Onde se erra: chamar DisposeAsync na mão e esquecer o await. O compilador
+avisa, porque a tarefa fica solta.

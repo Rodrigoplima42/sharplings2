@@ -1,0 +1,25 @@
+Coleções para várias threads
+
+Um Dictionary comum pode até se corromper se duas threads escrevem juntas. O
+espaço de nomes System.Collections.Concurrent tem versões preparadas:
+
+    using System.Collections.Concurrent;
+
+    var d = new ConcurrentDictionary<string, int>();
+    d.AddOrUpdate("a", 1, (_, n) => n + 1);
+    d.AddOrUpdate("a", 1, (_, n) => n + 1);
+    Console.WriteLine(d["a"]);                       // 2
+    Console.WriteLine(d.GetOrAdd("b", 10));          // 10
+
+Elas protegem cada operação, e não uma sequência delas. Se o seu código diz
+"se não tem, então põe", procure o método que faz os dois de uma vez.
+
+A função do AddOrUpdate pode rodar mais de uma vez, se outra thread mudou o
+valor no meio. Por isso ela só deve calcular, sem efeitos como escrever na
+tela.
+
+Para passar trabalho de uma thread para outra, o melhor é um Channel: uma
+fila em que um lado põe e o outro espera com await.
+
+Onde se erra: trocar Dictionary por ConcurrentDictionary e achar que o
+problema acabou.

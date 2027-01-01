@@ -1,0 +1,7 @@
+"Se chover, leve o guarda-chuva." Quem leva sempre não olhou pela janela. O comando já
+recebeu a condição, mas ninguém a calculou.
+~
+O if da Barbatana é feito com o if do C#. Calcule a condição, e compare o resultado com
+o 0, que quer dizer falso.
+~
+A linha fica: if (Calcular(condicao) != 0) corpo.ForEach(Executar);

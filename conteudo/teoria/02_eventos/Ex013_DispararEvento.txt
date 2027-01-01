@@ -1,0 +1,25 @@
+Eventos: avisar sem conhecer
+
+O termômetro não sabe quem quer saber da temperatura, nem precisa. Ele só
+publica o aviso, e quem se interessa se inscreve com +=. Assim, dá para
+acrescentar um gráfico ou um alarme sem mexer na classe do termômetro.
+
+    var porta = new Porta();
+    int vezes = 0;
+    porta.Abriu += (_, _) => vezes++;
+    porta.Abrir();
+    Console.WriteLine(vezes);     // 1
+
+    class Porta
+    {
+        public event EventHandler? Abriu;
+        public void Abrir() => Abriu?.Invoke(this, EventArgs.Empty);
+    }
+
+O EventHandler é a forma tradicional do .NET, e você vai vê-la em toda parte:
+recebe quem disparou e um objeto com os detalhes. Para mandar dados, há o
+EventHandler<T>. Um Action<T> simples também é válido.
+
+Onde se erra: confiar em if (Mudou != null) Mudou(valor). Com mais de uma
+thread, alguém pode sair entre a pergunta e a chamada. O ?.Invoke lê uma vez
+só.

@@ -1,0 +1,6 @@
+<Project>
+  <!-- Existe também para o programa não herdar o Directory.Build.props dos exercícios. -->
+  <PropertyGroup>
+    <ArtifactsPath>$(MSBuildThisFileDirectory)../.cache</ArtifactsPath>
+  </PropertyGroup>
+</Project>

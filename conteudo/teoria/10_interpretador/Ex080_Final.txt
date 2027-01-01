@@ -1,0 +1,34 @@
+O que você construiu
+
+Umas 150 linhas, e uma linguagem que calcula fatorial e Fibonacci. Quase tudo
+do curso aparece nela: records para a árvore, padrões para percorrê-la, uma
+função passada como parâmetro em Contas, uma exceção própria para os erros.
+
+Para acrescentar o repita, você mexeu em dois lugares, um para ler e um para
+executar. É um bom sinal: cada parte tem um trabalho só.
+
+A quantidade do repita é calculada uma vez, antes da primeira volta. O C#
+faz diferente no for, que confere a condição a cada volta:
+
+    int limite = 3;
+    int voltas = 0;
+    for (int i = 0; i < limite; i++)
+    {
+        limite = 1;
+        voltas++;
+    }
+    Console.WriteLine(voltas);     // 1
+
+Se quiser ir além, em ordem de dificuldade:
+
+- a divisão, com um erro claro para a divisão por zero
+- o comando senao
+- números com sinal, como -5
+- textos entre aspas
+- funções, com a própria memória
+
+O livro Crafting Interpreters, de Robert Nystrom, está inteiro na internet e
+continua exatamente daqui, em inglês.
+
+Onde se erra: parar por aqui. Escolha algo pequeno que você queira que
+exista, e escreva em C#.

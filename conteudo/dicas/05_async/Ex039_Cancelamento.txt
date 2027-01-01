@@ -1,0 +1,8 @@
+O capitão levantou a bandeira de "parem", mas ninguém está olhando para o mastro. A cada
+volta, é preciso dar uma olhada.
+~
+O token é a bandeira. Ele tem uma propriedade, IsCancellationRequested, e um método que
+confere e já lança a exceção certa. O nome do método é uma frase em inglês: lance se o
+cancelamento foi pedido.
+~
+No começo do laço: token.ThrowIfCancellationRequested();

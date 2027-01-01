@@ -1,0 +1,27 @@
+#!/bin/sh
+raiz=$(cd "$(dirname "$0")" && pwd) || exit 1
+programa="$raiz/.cache/bin/Sharplings2/release/Sharplings2.dll"
+
+if ! command -v dotnet >/dev/null 2>&1; then
+    echo "Não encontrei o comando 'dotnet'. Instale o SDK do .NET 10 ou mais novo." >&2
+    exit 1
+fi
+
+# Na primeira vez, e de novo sempre que o código do próprio sharplings2 mudar.
+if [ ! -f "$programa" ] || [ -n "$(find "$raiz/src" -newer "$programa")" ]; then
+    versao=$(cd "$raiz" && dotnet --version 2>/dev/null)
+    if [ "${versao%%.*}" -lt 10 ] 2>/dev/null || [ -z "$versao" ]; then
+        echo "O sharplings2 precisa do SDK do .NET 10 ou mais novo (o seu é o ${versao:-desconhecido})." >&2
+        exit 1
+    fi
+    echo "Preparando o sharplings2..." >&2
+    rm -rf "$raiz/.cache"
+    if ! saida=$(dotnet build "$raiz/src/Sharplings2.csproj" -c Release -v quiet --nologo \
+            -nodeReuse:false -p:UseSharedCompilation=false 2>&1); then
+        echo "$saida" >&2
+        echo "Não consegui compilar o sharplings2." >&2
+        exit 1
+    fi
+fi
+
+SHARPLINGS2_RAIZ="$raiz" exec dotnet "$programa" "$@"

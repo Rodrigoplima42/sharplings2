@@ -1,0 +1,7 @@
+A etiqueta diz "colar só em caixas", e foi colada em um pote. O pote está certo; o que
+está errado é a instrução.
+~
+AttributeTargets é um enum com os lugares possíveis: Class, Method, Field... O uso está
+em cima de algo com get e set.
+~
+Troque AttributeTargets.Class por AttributeTargets.Property.

@@ -1,0 +1,7 @@
+Para mandar uma moeda pelo correio, é preciso pôr em uma caixa. A interface é o correio:
+só aceita caixas. Entregar na mão dispensa a embalagem.
+~
+"Na mão" é o método saber o tipo exato. Um T com where T : IRegra garante o método
+Aplicar sem trocar o tipo por IRegra.
+~
+A linha fica: static int Calcular<T>(int valor, T regra) where T : IRegra

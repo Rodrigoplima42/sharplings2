@@ -1,0 +1,7 @@
+Quarenta pessoas preenchem um formulário numerado. Se todas perguntam "qual é a próxima
+linha livre?", duas ouvem a mesma resposta. Mas cada uma tem um número na camisa.
+~
+O número na camisa é o i. Duas voltas nunca têm o mesmo i, então ninguém disputa a
+posição i do array.
+~
+Troque quadrados[lugar] por quadrados[i].

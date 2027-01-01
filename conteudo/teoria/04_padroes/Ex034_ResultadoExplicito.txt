@@ -1,0 +1,26 @@
+Modelar com tipos
+
+Uma classe Resultado com Ok, Saldo e Motivo permitiria combinações sem
+sentido: Ok verdadeiro com um motivo de falha, por exemplo. Com um record
+para cada caso, o absurdo nem pode ser escrito.
+
+    Console.WriteLine(Mostrar(new Cartao("1234")));     // cartão final 1234
+    Console.WriteLine(Mostrar(new Pix()));              // pix
+
+    static string Mostrar(Pagamento p) => p switch
+    {
+        Cartao(var final) => $"cartão final {final}",
+        Pix => "pix",
+        _ => "?",
+    };
+
+    abstract record Pagamento;
+    record Cartao(string Final) : Pagamento;
+    record Pix : Pagamento;
+
+E as exceções? Continuam boas para o que não deveria acontecer. Para o que é
+parte do dia a dia (senha errada, estoque vazio), um resultado explícito
+obriga quem chama a pensar nele.
+
+Onde se erra: esquecer o _ no fim. O C# não sabe que só existem esses dois
+filhos, e exige um caso para o resto.

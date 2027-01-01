@@ -1,0 +1,8 @@
+Duas pessoas querem comer com um garfo e uma faca. Uma pega o garfo, a outra pega a
+faca, e as duas esperam. Se a regra fosse "primeiro o garfo", quem não o pegasse nem
+tocaria na faca.
+~
+A regra aqui é o número da conta: tranca-se primeiro a de menor Id, não importa quem
+está pagando. O operador ? : escolhe entre as duas ordens possíveis.
+~
+A linha fica: var (primeira, segunda) = de.Id < para.Id ? (de, para) : (para, de);

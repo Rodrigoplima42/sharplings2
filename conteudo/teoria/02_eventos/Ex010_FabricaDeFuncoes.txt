@@ -1,0 +1,31 @@
+Closures: a função leva a bagagem
+
+Quando MultiplicarPor termina, a variável fator deveria sumir. Mas a lambda
+ainda precisa dela, então o C# a guarda em um objeto escondido, que vive
+enquanto a lambda viver. A função com a sua bagagem se chama closure.
+
+A bagagem é a variável em si, e não uma cópia do valor:
+
+    int total = 0;
+    Action somar = () => total += 10;
+    somar();
+    somar();
+    Console.WriteLine(total);     // 20
+
+Cada chamada da fábrica cria uma bagagem nova, e assim dá para ter contadores
+independentes:
+
+    var a = Contador();
+    var b = Contador();
+    a();
+    Console.WriteLine(a());     // 2
+    Console.WriteLine(b());     // 1
+
+    static Func<int> Contador()
+    {
+        int n = 0;
+        return () => ++n;
+    }
+
+Onde se erra: esquecer que mudar a variável depois também muda o que a lambda
+vê. O próximo exercício é sobre isso.

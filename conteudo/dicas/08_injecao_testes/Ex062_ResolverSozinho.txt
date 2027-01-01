@@ -1,0 +1,10 @@
+Para montar o carro, o mecânico precisa do motor na mão. Se não tem, monta o motor
+primeiro, do mesmo jeito: vendo do que ele precisa. É uma recursão.
+~
+classe.GetConstructors()[0].GetParameters() diz do que a classe precisa, e cada
+parâmetro tem um ParameterType. Chame Resolver para cada um. CreateInstance aceita um
+array com as peças prontas.
+~
+Faça object[] pecas = classe.GetConstructors()[0].GetParameters().Select(p =>
+Resolver(p.ParameterType)).ToArray(); e depois return Activator.CreateInstance(classe,
+pecas)!;

@@ -1,0 +1,27 @@
+Métodos que param no meio
+
+Um método com yield não roda quando é chamado. Ele devolve uma sequência, e o
+código só anda quando alguém pede o próximo item:
+
+    List<string> diario = [];
+    var itens = Itens();
+    Console.WriteLine(diario.Count);     // 0
+    itens.First();
+    Console.WriteLine(diario.Count);     // 1
+
+    IEnumerable<int> Itens()
+    {
+        diario.Add("comecei");
+        yield return 1;
+        diario.Add("continuei");
+        yield return 2;
+    }
+
+O First pediu um só, e a parte do "continuei" nunca rodou. É assim que Where
+e Select são feitos por dentro.
+
+O while (true) não trava o programa porque só dá uma volta por pedido. Mas
+quem percorre precisa parar em algum momento.
+
+Onde se erra: chamar ToList ou Count em uma sequência infinita. Eles pedem
+todos os itens, e esse dia não chega.

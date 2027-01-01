@@ -1,0 +1,25 @@
+WhenAll e a ordem
+
+Task.WhenAll inicia o percurso da sequência, junta as tarefas e espera
+todas. Os resultados vêm na ordem das tarefas, não importa qual acabou antes:
+
+    var lenta = Depois(60, "lenta");
+    var rapida = Depois(10, "rápida");
+    string[] r = await Task.WhenAll(lenta, rapida);
+    Console.WriteLine(string.Join(" ", r));     // lenta rápida
+
+    static async Task<string> Depois(int ms, string valor)
+    {
+        await Task.Delay(ms);
+        return valor;
+    }
+
+Existe também o Task.WhenAny, que termina com a primeira, e o Task.WhenEach,
+que entrega cada uma conforme ficam prontas.
+
+Esperar junto não é o mesmo que calcular junto. Enquanto uma busca espera a
+internet, ninguém trabalha, e é por isso que cabem várias de uma vez. Para
+contas pesadas, a conversa é outra: threads, mais adiante.
+
+Onde se erra: usar WhenAll quando uma tarefa depende do resultado da outra. Aí
+a ordem é obrigatória, e um await depois do outro está certo.

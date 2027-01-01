@@ -1,0 +1,7 @@
+Uma vaga para motorista exige carteira. Quem contrata não sabe quem virá, mas sabe que a
+pessoa dirige. Falta ao método pôr a exigência no anúncio.
+~
+A exigência vai depois dos parâmetros, antes da chave: where T : Exigencia. Por exemplo,
+where T : IDisposable aceita só tipos que se fecham.
+~
+Acrescente no fim da linha: where T : IComparable<T>

@@ -1,0 +1,22 @@
+Cancelar é um acordo
+
+São duas peças. Quem manda tem o CancellationTokenSource, com o botão Cancel.
+Quem trabalha recebe só o Token, que serve para olhar. Assim, o trabalhador
+não cancela os outros por engano.
+
+    using var fonte = new CancellationTokenSource();
+    Console.WriteLine(fonte.Token.IsCancellationRequested);     // False
+    fonte.Cancel();
+    Console.WriteLine(fonte.Token.IsCancellationRequested);     // True
+
+Ninguém interrompe um método à força, porque ele poderia deixar um arquivo
+pela metade. Ele mesmo escolhe onde é seguro parar.
+
+Quase todo método async do .NET aceita um token como último parâmetro. Passe
+adiante o que você recebeu: Task.Delay(5000, token) acorda na hora do
+cancelamento, em vez de esperar os cinco segundos.
+
+A saída normal de um cancelamento é uma OperationCanceledException. Não é um
+erro: quem apertou o botão a captura e segue a vida.
+
+Onde se erra: receber o token e esquecer de passá-lo às chamadas de dentro.

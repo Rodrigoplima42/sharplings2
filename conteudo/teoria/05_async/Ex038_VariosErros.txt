@@ -1,0 +1,23 @@
+AggregateException
+
+Uma Task pode juntar várias falhas, então a propriedade Exception dela é um
+pacote. O await, para ser prático, abre o pacote e lança só a primeira.
+
+    var a = Task.FromException(new FormatException("um"));
+    var b = Task.FromException(new FormatException("dois"));
+    Task todas = Task.WhenAll(a, b);
+    try { await todas; }
+    catch (FormatException e) { Console.WriteLine(e.Message); }     // um
+    Console.WriteLine(todas.Exception!.InnerExceptions.Count);      // 2
+
+É preciso guardar a tarefa do WhenAll em uma variável. Quem escreve direto
+await Task.WhenAll(...) perde o acesso ao pacote.
+
+O WhenAll sempre espera todas, mesmo que uma falhe logo no início. As que
+deram certo terminam normalmente, e cada tarefa ainda guarda o seu resultado.
+
+Outro caminho é tratar o erro dentro de cada tarefa, com um try próprio, e
+fazer cada uma devolver um resultado de sucesso ou de falha.
+
+Onde se erra: registrar só o primeiro erro, consertá-lo e descobrir o segundo
+no dia seguinte.

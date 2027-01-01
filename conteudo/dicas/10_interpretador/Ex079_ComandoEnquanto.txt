@@ -1,0 +1,6 @@
+O se pergunta uma vez. O enquanto pergunta, faz e volta a perguntar, até ouvir um não.
+~
+O if da Barbatana foi feito com o if do C#. Para o enquanto, o C# também tem uma
+palavra, e a condição é a mesma.
+~
+Troque if por while.

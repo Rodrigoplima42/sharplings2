@@ -1,0 +1,7 @@
+Hoje o porteiro anota o que lhe dizem, sem olhar. Ele deveria conferir: se serve, anota;
+se não serve, barra.
+~
+O operador ? : escolhe entre dois caminhos, e o throw pode ser um deles: condição ?
+valor : throw new ...
+~
+Depois do =, escreva: Anos >= 0 ? Anos : throw new ArgumentException("Idade negativa");

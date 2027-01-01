@@ -1,0 +1,7 @@
+Três pessoas anotam "o placar é o que está no telão". No fim do jogo, as três leem o
+mesmo número. Cada uma devia ter copiado o número na sua hora.
+~
+Uma variável criada dentro das chaves é nova a cada volta. Copie o i para uma delas, e
+faça a função usar a cópia.
+~
+Dentro do laço: int destaVolta = i; e depois funcoes.Add(() => destaVolta);

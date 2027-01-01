@@ -1,0 +1,7 @@
+Cada tipo tem o próprio "nada": para um número é 0, para um bool é false, para um texto
+é null. O método precisa pedir o nada de T, seja qual for.
+~
+Existe uma palavra do C# para isso. É a mesma que, no switch clássico, cobre os casos
+que sobraram.
+~
+Troque null por default.

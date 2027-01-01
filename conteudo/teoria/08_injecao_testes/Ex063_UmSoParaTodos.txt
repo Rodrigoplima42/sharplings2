@@ -1,0 +1,26 @@
+Quanto tempo vive um objeto
+
+Os containers costumam oferecer três durações:
+
+- Transient: um novo a cada pedido. Para objetos leves e sem memória.
+- Singleton: um só, para o programa inteiro. Para o que é caro de criar ou
+  precisa ser compartilhado.
+- Scoped: um por "trabalho", como cada visita a um site.
+
+O ??= só avalia o lado direito se o esquerdo for null:
+
+    string? nome = null;
+    nome ??= "Ana";
+    nome ??= "Beto";
+    Console.WriteLine(nome);     // Ana
+
+Com várias threads, duas poderiam ver null ao mesmo tempo e criar dois. O
+Lazy<T> resolve isso, e só cria quando alguém pede:
+
+    int criados = 0;
+    var unico = new Lazy<int>(() => ++criados);
+    int soma = unico.Value + unico.Value;
+    Console.WriteLine(criados);     // 1
+
+Onde se erra: um singleton que recebe um transient no construtor. O transient
+fica preso lá dentro e vive para sempre, junto com ele.

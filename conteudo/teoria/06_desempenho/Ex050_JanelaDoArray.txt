@@ -1,0 +1,24 @@
+A janela que também escreve
+
+Escrever em um Span<T> é escrever na memória que ele mostra:
+
+    int[] a = [0, 0, 0, 0];
+    Span<int> meio = a.AsSpan(1, 2);
+    meio.Fill(7);
+    Console.WriteLine(string.Join(" ", a));     // 0 7 7 0
+
+A faixa em um array copia; a faixa em um Span, não:
+
+    int[] copia = a[0..2];
+    copia[0] = 99;
+    Console.WriteLine(a[0]);     // 0
+
+Um array vira Span sozinho quando um método pede um. Foi por isso que o
+exercício compilou: a cópia do pedaço virou um Span para a cópia.
+
+Métodos que recebem Span servem para arrays, pedaços de arrays e até memória
+da pilha, que é o próximo exercício. É um bom tipo de parâmetro.
+
+Onde se erra: abrir um Span para uma List com CollectionsMarshal e depois
+usar Add. A lista pode mudar para um array maior, e a janela fica apontando
+para o antigo.

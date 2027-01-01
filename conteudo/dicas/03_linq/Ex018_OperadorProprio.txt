@@ -1,0 +1,6 @@
+Em uma fila em que você chama um a cada três, contam-se as pessoas: 0, 1, 2, 0, 1, 2...
+Quem cai no zero é chamado.
+~
+O resto da divisão faz essa conta. Com passo 3, as posições 0, 3 e 6 têm resto 0.
+~
+A linha fica: if (posicao % passo == 0) yield return item;

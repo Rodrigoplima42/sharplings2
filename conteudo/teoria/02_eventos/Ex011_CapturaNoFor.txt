@@ -1,0 +1,26 @@
+Uma variável ou várias
+
+No for, existe um só i, que vai mudando. As lambdas levam a variável, então
+todas enxergam o último valor dela.
+
+No foreach é diferente: a variável é nova a cada volta, e o problema não
+acontece.
+
+    List<Func<string>> falas = [];
+    foreach (string bicho in new[] { "au", "miau" })
+    {
+        falas.Add(() => bicho);
+    }
+    Console.WriteLine(falas[0]());     // au
+
+O caso real em que isso aparece é o de botões ou tarefas criadas em um laço,
+que só rodam bem depois de ele terminar.
+
+Para impedir que uma lambda leve algo sem querer, escreva static antes dela.
+Aí, usar uma variável de fora vira erro de compilação:
+
+    Func<int, int> dobro = static n => n * 2;
+    Console.WriteLine(dobro(4));     // 8
+
+Onde se erra: testar chamando a função dentro do próprio laço. Ali ainda dá
+certo, e o defeito só aparece depois.

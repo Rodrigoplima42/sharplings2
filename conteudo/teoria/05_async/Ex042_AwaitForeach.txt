@@ -1,0 +1,31 @@
+IAsyncEnumerable
+
+Task<List<T>> entrega tudo de uma vez, no final. IAsyncEnumerable<T> entrega
+um por vez, com uma espera possível antes de cada um. Assim você já trabalha
+na página 1 enquanto a 2 não chega.
+
+    int soma = 0;
+    await foreach (int n in Contar())
+    {
+        soma += n;
+        if (soma >= 3) break;
+    }
+    Console.WriteLine(soma);     // 3
+
+    static async IAsyncEnumerable<int> Contar()
+    {
+        for (int i = 1; ; i++)
+        {
+            await Task.Yield();
+            yield return i;
+        }
+    }
+
+A sequência é infinita, mas o break encerra o percurso, como em um yield
+comum.
+
+O await foreach espera em ordem, um item depois do outro. Ele não baixa as
+páginas ao mesmo tempo; para isso, é o WhenAll.
+
+Onde se erra: esperar a sequência inteira com await Paginas(). Ela não é uma
+Task: espera-se por cada item, no foreach.

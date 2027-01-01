@@ -1,0 +1,7 @@
+A carta chegou dentro de outro envelope, e você está lendo o que está escrito no
+envelope de fora.
+~
+Toda exceção pode carregar outra, a que a causou. A propriedade se chama InnerException,
+e tem a própria Message.
+~
+Troque e.Message por e.InnerException!.Message.

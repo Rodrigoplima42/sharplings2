@@ -1,0 +1,7 @@
+"Regue a planta" é uma ordem: você não espera resposta. "Quanto é o dobro de 4?" é uma
+pergunta. O método faz perguntas, mas o tipo descreve ordens.
+~
+No Func, os primeiros tipos são o que a função recebe, e o último é o que ela devolve.
+Func<string, bool> recebe um texto e responde sim ou não.
+~
+Aqui entra int e sai int: Func<int, int> funcao

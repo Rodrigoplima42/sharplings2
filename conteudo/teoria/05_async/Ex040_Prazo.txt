@@ -1,0 +1,24 @@
+Prazos
+
+WaitAsync põe um limite na espera. Se a tarefa acaba antes, o valor sai
+normalmente. Se não, sai uma TimeoutException.
+
+    int n = await Task.FromResult(7).WaitAsync(TimeSpan.FromSeconds(1));
+    Console.WriteLine(n);     // 7
+
+Atenção: desistir de esperar não para o trabalho. A pergunta continua em
+andamento, só que ninguém mais quer saber a resposta. Para parar de verdade,
+use um token que se cancela sozinho:
+
+    using var prazo = new CancellationTokenSource(20);     // em milésimos
+    try { await Task.Delay(5000, prazo.Token); }
+    catch (OperationCanceledException) { Console.WriteLine("fim"); }     // fim
+
+Repare que a exceção é outra. WaitAsync serve quando o método não aceita um
+token; se aceita, o token é melhor.
+
+Todo programa que fala com a rede precisa de prazos. Sem eles, um servidor
+que não responde deixa o seu programa esperando também.
+
+Onde se erra: escolher um prazo apertado demais e desistir em um dia de rede
+lenta, mas boa.

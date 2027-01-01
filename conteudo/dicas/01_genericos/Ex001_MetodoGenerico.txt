@@ -1,0 +1,7 @@
+Pense em uma receita de "suco de fruta": ela não diz qual é a fruta, e serve para todas.
+O método precisa de um nome para o tipo que ainda não se sabe qual é.
+~
+O tipo em aberto é anunciado depois do nome do método, como em Trocar<T>(T a, T b). Daí
+em diante, T é usado como um tipo qualquer: no que o método devolve e nos parâmetros.
+~
+A linha fica: static T Ultimo<T>(List<T> itens)

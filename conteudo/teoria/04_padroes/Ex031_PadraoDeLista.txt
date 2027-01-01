@@ -1,0 +1,21 @@
+Padrões de lista
+
+Entre colchetes, cada posição tem o seu padrão, e o tamanho precisa bater:
+
+    int[] n = [1, 5, 9];
+    Console.WriteLine(n is [1, _, 9]);          // True
+    Console.WriteLine(n is [1, _]);             // False
+    Console.WriteLine(n is [.., > 8]);          // True
+    Console.WriteLine(n is []);                 // False
+
+O .. aceita qualquer quantidade, até nenhuma, e só pode aparecer uma vez.
+
+    if (n is [var primeiro, .., var ultimo])
+        Console.WriteLine(primeiro + ultimo);     // 10
+
+Funciona com arrays, List e textos, que têm tamanho e posição. Para guardar o
+miolo com .. var x, o tipo também precisa saber dar um pedaço de si: arrays,
+textos e Span sabem, mas List não.
+
+Onde se erra: esquecer o caso da lista vazia. [var primeiro, ..] não combina
+com [], e sem um _ o switch lança uma exceção.

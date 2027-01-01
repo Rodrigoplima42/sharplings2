@@ -1,0 +1,22 @@
+Span: uma janela
+
+Um Span<T> não guarda dados. Guarda onde o pedaço começa e quantos itens tem.
+Cortar um Span dá outro Span, também sem copiar nada.
+
+    ReadOnlySpan<char> hora = "14:35";
+    int dois = hora.IndexOf(':');
+    Console.WriteLine(int.Parse(hora[..dois]));          // 14
+    Console.WriteLine(int.Parse(hora[(dois + 1)..]));    // 35
+
+Como textos não mudam, a janela para eles é ReadOnlySpan<char>. Para arrays,
+é Span<T>, que também permite escrever.
+
+Quase tudo o que lê textos no .NET aceita um Span: Parse, TryParse,
+StringBuilder.Append, comparações. Assim dá para ler um arquivo enorme quase
+sem criar textos no meio do caminho.
+
+Em um string, texto[0..4] também faz uma cópia, igual ao Substring. Em um
+Span, não.
+
+Onde se erra: sair trocando tudo por Span. O ganho só aparece em código que
+roda muitas e muitas vezes. No resto, o Substring é mais simples e serve.

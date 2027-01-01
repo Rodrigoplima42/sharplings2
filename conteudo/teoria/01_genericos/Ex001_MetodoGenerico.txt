@@ -1,0 +1,18 @@
+O tipo que se decide depois
+
+T é um parâmetro, só que de tipo. Quem escolhe o valor dele é quem chama:
+
+    Console.WriteLine(Repetir<int>(5).Count);     // 2
+    Console.WriteLine(Repetir("oi")[1]);          // oi
+
+    static List<T> Repetir<T>(T item) => [item, item];
+
+Na segunda chamada não há <string>: o compilador olha o argumento e conclui
+sozinho. Isso se chama inferência.
+
+A diferença para um parâmetro object é que nada se perde. Com object, a lista
+de textos devolveria um object, e você teria de converter de volta, com o
+risco de errar. Com T, entra string e sai string, e o compilador confere.
+
+Onde se erra: usar T sem anunciá-lo com <T> depois do nome. Aí o compilador
+procura uma classe chamada T e não acha.

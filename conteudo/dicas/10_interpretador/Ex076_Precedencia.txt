@@ -1,0 +1,6 @@
+Uma soma é uma fila de parcelas. Em 2 + 3 * 4, as parcelas são 2 e 3 * 4, e não 2 e 3.
+~
+Veja como o lado esquerdo é lido, na primeira linha do método Soma. O lado direito
+também é uma parcela, e merece o mesmo tratamento.
+~
+Troque Valor() por Produto() dentro do método Soma.

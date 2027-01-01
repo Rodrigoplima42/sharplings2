@@ -1,0 +1,7 @@
+Você pediu uma mesa para três, e o restaurante deu uma de dezesseis lugares. Se contar
+as cadeiras, vai achar que vieram dezesseis pessoas.
+~
+Percorra só o começo do array. Você já sabe abrir uma janela para um pedaço dele, sem
+copiar.
+~
+Troque buffer por buffer.AsSpan(0, quantos) no foreach.

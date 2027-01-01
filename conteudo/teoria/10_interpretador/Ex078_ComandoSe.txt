@@ -1,0 +1,28 @@
+Um comando com comandos dentro
+
+O corpo do se é uma lista de comandos, e um deles pode ser outro se. Executar
+chama a si mesmo para cada um, e assim os blocos cabem uns dentro dos outros,
+como as expressões.
+
+    var c = new Bloco([new Falar("a"), new Bloco([new Falar("b")])]);
+    Console.WriteLine(Rodar(c));     // ab
+
+    static string Rodar(Cmd c) => c switch
+    {
+        Falar(var s) => s,
+        Bloco(var itens) => string.Concat(itens.Select(Rodar)),
+        _ => "",
+    };
+
+    abstract record Cmd;
+    record Falar(string Texto) : Cmd;
+    record Bloco(List<Cmd> Itens) : Cmd;
+
+É aqui que a árvore mostra o seu valor. O interpretador pode simplesmente não
+visitar um galho, o que seria difícil se ele executasse enquanto lê o texto.
+
+Usar 1 e 0 para verdadeiro e falso é o que o C fazia. O C# preferiu um tipo
+próprio, bool, e por isso if (x = 5) não compila nele.
+
+Onde se erra: fazer o senão com um segundo se, de condição contrária. Se o
+corpo do primeiro mudar a variável da condição, os dois rodam.

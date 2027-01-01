@@ -1,0 +1,26 @@
+A mágica do framework, sem mágica
+
+Quando um framework cria a sua classe e entrega tudo o que ela pede, faz
+isto: olha o construtor por reflection, resolve cada parâmetro e chama o
+construtor com as peças.
+
+    var c = typeof(Casa).GetConstructors()[0];
+    Console.WriteLine(c.GetParameters()[0].ParameterType.Name);     // Porta
+    var casa = (Casa)c.Invoke([new Porta()]);
+    Console.WriteLine(casa.Pronta);     // True
+
+    class Porta;
+    class Casa(Porta porta)
+    {
+        public bool Pronta => porta != null;
+    }
+
+A recursão para quando um construtor não pede nada, como o do Motor. Uma
+classe sem construtor escrito tem um vazio, e ele também aparece na lista.
+
+Se A pede B e B pede A, a recursão não acaba e a pilha estoura. É a
+dependência circular. Os containers de verdade a detectam e dão um erro
+claro. A cura é repensar as classes, em geral tirando delas uma terceira.
+
+Onde se erra: achar que é preciso um container para usar injeção. Ele só
+automatiza a montagem; new Carro(new Motor()) já é injeção.

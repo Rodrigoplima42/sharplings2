@@ -1,0 +1,6 @@
+O pintor recebeu uma foto da parede e pintou a foto. Ele precisa da parede.
+~
+O mesmo método que abriu uma janela no texto, no exercício anterior, também existe nos
+arrays. Ele aceita a faixa 1..3 entre os parênteses.
+~
+A linha fica: Dobrar(numeros.AsSpan(1..3));

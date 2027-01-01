@@ -1,0 +1,7 @@
+Você tira xerox de um documento e corrige a xerox. O original, na pasta, continua
+errado. É preciso pôr a versão corrigida na pasta.
+~
+O with funciona com structs: cria uma cópia com algo trocado. Falta guardar essa cópia
+na posição 0.
+~
+A linha fica: pontos[0] = pontos[0] with { X = 5 };

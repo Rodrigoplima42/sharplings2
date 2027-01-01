@@ -1,0 +1,23 @@
+Por que ter um container
+
+Com injeção de dependência, alguém precisa montar tudo: o serviço pede um
+banco, que pede uma configuração... Em um programa pequeno, monta-se à mão,
+no início. Em um grande, um container guarda as receitas.
+
+O coração dele é o que você viu: um dicionário de tipos para funções.
+
+    Dictionary<Type, Func<object>> receitas = [];
+    receitas[typeof(string)] = () => "pronto";
+    Console.WriteLine((string)receitas[typeof(string)]());     // pronto
+
+Um Type é uma boa chave: há um só objeto para cada tipo, então typeof(string)
+é sempre igual a si mesmo.
+
+No .NET, o container oficial é o ServiceCollection, e o registro se parece
+muito com o seu: AddTransient<IMotor, MotorEletrico>().
+
+A restrição where TClasse : TInterface impede, na compilação, registrar uma
+classe que não cumpre a interface.
+
+Onde se erra: passar o container para dentro das classes, para que elas
+peçam o que quiserem. A lista de dependências volta a ficar escondida.

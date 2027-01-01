@@ -1,0 +1,25 @@
+Perguntar pela forma
+
+Pattern matching é perguntar "você tem esta cara?" em vez de escrever várias
+comparações com &&. O padrão de propriedade usa chaves:
+
+    var casa = new Casa(3, new Endereco("Natal"));
+    Console.WriteLine(casa is { Quartos: > 2 });                 // True
+    Console.WriteLine(casa is { Endereco.Cidade: "Belém" });     // False
+
+Um padrão com chaves nunca combina com null. Daí dois costumes: x is { }
+quer dizer "não é null", e o padrão evita a NullReferenceException sem
+nenhum ?. no caminho.
+
+Dá para guardar o que foi achado, com var:
+
+    if (casa is { Quartos: var q })
+        Console.WriteLine(q);     // 3
+
+    record Endereco(string Cidade);
+    record Casa(int Quartos, Endereco Endereco);
+
+No switch, os casos são testados de cima para baixo, e vale o primeiro que
+servir.
+
+Onde se erra: na borda. Ao testar, use sempre o valor exato do limite.

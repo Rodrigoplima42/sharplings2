@@ -1,0 +1,24 @@
+Operações atômicas
+
+Atômico quer dizer indivisível: ou aconteceu tudo, ou nada. O processador tem
+instruções assim para contas pequenas, e a classe Interlocked as oferece.
+
+    int n = 10;
+    Console.WriteLine(Interlocked.Increment(ref n));     // 11
+    Console.WriteLine(Interlocked.Add(ref n, 5));        // 16
+    Console.WriteLine(Interlocked.Exchange(ref n, 0));   // 16
+    Console.WriteLine(n);                                // 0
+
+Increment e Add devolvem o valor novo. Exchange guarda um valor e devolve o
+que estava lá.
+
+É mais leve do que um lock, mas serve para uma variável por vez. Se duas
+precisam mudar juntas, como o saldo e o extrato, só um lock garante que
+ninguém veja uma sem a outra.
+
+Melhor ainda é não dividir nada: cada thread conta na própria variável, e no
+fim alguém soma os parciais.
+
+Onde se erra: usar o valor de volta de forma separada. Fazer Increment e
+depois ler total em outra linha dá chance para outra thread mudar no meio.
+Use o que o Increment devolveu.

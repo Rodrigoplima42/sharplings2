@@ -1,0 +1,24 @@
+O programa olhando para si mesmo
+
+Reflection é o programa examinando os próprios tipos enquanto roda. Tudo
+começa por um objeto Type:
+
+    Type t = typeof(string);
+    Console.WriteLine(t.Name);                                    // String
+    Console.WriteLine("oi".GetType() == t);                       // True
+    Console.WriteLine(t.GetProperty("Length")!.GetValue("oi"));   // 2
+
+typeof usa o nome do tipo, e GetType pergunta a um objeto.
+
+De um Type saem GetProperties, GetMethods, GetConstructors... Cada um devolve
+objetos que descrevem o membro e também sabem usá-lo: GetValue lê uma
+propriedade de um objeto qualquer.
+
+É assim que funcionam as bibliotecas que transformam objetos em JSON ou em
+linhas de um banco: elas não conhecem as suas classes, mas perguntam.
+
+Por padrão, só aparece o que é public. Para o resto, é preciso pedir com
+BindingFlags.
+
+Onde se erra: usar reflection quando o tipo é conhecido. Ela é mais lenta, e
+o compilador não confere nada: um nome errado só aparece ao rodar.

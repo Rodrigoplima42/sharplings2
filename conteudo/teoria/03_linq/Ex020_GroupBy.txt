@@ -1,0 +1,22 @@
+Separar em montinhos
+
+GroupBy recebe uma função que diz a chave de cada item. O resultado é uma
+sequência de grupos, e cada grupo tem duas faces: uma propriedade Key e a
+sequência dos seus itens.
+
+    string[] nomes = ["Ana", "Bia", "Alex", "Beto", "Caio"];
+    var grupos = nomes.GroupBy(n => n[0]).ToList();
+    Console.WriteLine(grupos.Count);                       // 3
+    Console.WriteLine(grupos[0].Key);                      // A
+    Console.WriteLine(string.Join(" ", grupos[0]));        // Ana Alex
+
+Os grupos saem na ordem em que cada chave apareceu primeiro.
+
+Se você só quer contar ou somar por chave, há atalhos mais novos, CountBy e
+AggregateBy, que não guardam os itens:
+
+    var porLetra = nomes.CountBy(n => n[0]).First();
+    Console.WriteLine($"{porLetra.Key} {porLetra.Value}");     // A 2
+
+Onde se erra: esquecer que g é uma coleção e procurar g.Cidade. O que o grupo
+tem em comum está em g.Key.

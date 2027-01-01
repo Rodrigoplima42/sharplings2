@@ -1,0 +1,6 @@
+O dublê ouve o recado e esquece. Para o teste conferir depois, ele precisa de um
+caderno, e já tem um.
+~
+A lista Enviadas é o caderno. Cada mensagem que chega entra no fim dela.
+~
+Dentro do método: Enviadas.Add(mensagem);

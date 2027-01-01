@@ -1,0 +1,8 @@
+O nome entrou sem problema, porque texto cabe em texto. Para a idade, alguém precisa
+transformar "31" em 31 antes.
+~
+int.Parse não serve, porque a propriedade pode ser de outro tipo.
+Convert.ChangeType(valor, tipo) converte para um tipo decidido na hora, e
+propriedade.PropertyType diz qual é.
+~
+No lugar de texto, passe Convert.ChangeType(texto, propriedade.PropertyType).

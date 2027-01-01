@@ -1,0 +1,21 @@
+Covariância: o que só sai
+
+Se ICaixa<Gato> pode ser usada como ICaixa<Animal>, a troca acompanha a
+herança. Isso se chama covariância, e o out é a promessa que a torna segura.
+
+IEnumerable<out T> é assim, e você já deve ter se aproveitado disso:
+
+    IEnumerable<string> textos = ["a", "b"];
+    IEnumerable<object> objetos = textos;
+    Console.WriteLine(objetos.Count());     // 2
+
+Com List<T> não dá, e por um bom motivo. Se desse, isto compilaria:
+
+    // List<object> coisas = new List<string>();
+    // coisas.Add(42);     um int no meio dos textos!
+
+Com out, o compilador vigia: um método que recebesse T por parâmetro seria
+recusado na própria interface.
+
+Onde se erra: esperar que valha para structs. A variância só funciona entre
+referências, então IEnumerable<int> não vira IEnumerable<object>.

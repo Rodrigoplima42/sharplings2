@@ -1,0 +1,27 @@
+Calcular de novo, a cada volta
+
+A condição é uma árvore, e não um número. A cada volta ela é calculada outra
+vez, com a memória como está naquele momento. É a mesma diferença entre uma
+função e o resultado dela:
+
+    int n = 2;
+    Func<bool> continuar = () => n > 0;
+    int voltas = 0;
+    while (continuar())
+    {
+        n--;
+        voltas++;
+    }
+    Console.WriteLine(voltas);     // 2
+
+Com variáveis, contas, decisões e repetição, a Barbatana já consegue, em
+teoria, calcular qualquer coisa que o C# calcula, dado memória e números sem
+limite. Linguagens assim são chamadas de Turing completas.
+
+Também já dá para escrever um programa que nunca acaba. E não existe um jeito
+geral de descobrir isso antes de rodar: Alan Turing provou em 1936. O que o
+curso faz com os seus laços sem fim é o que todos fazem: marca um tempo e
+desiste.
+
+Onde se erra: calcular a condição uma vez, guardar em uma variável e usá-la no
+while. Ela nunca mudaria.

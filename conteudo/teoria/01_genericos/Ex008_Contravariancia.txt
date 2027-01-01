@@ -1,0 +1,25 @@
+Contravariância: o que só entra
+
+Com in, a troca anda no sentido contrário ao da herança: ITratador<Animal>
+serve de ITratador<Gato>. Quem aceita o mais geral aceita o mais específico.
+
+Os delegates do .NET já vêm marcados. Action<in T> só recebe:
+
+    int vistos = 0;
+    Action<object> contar = coisa => vistos++;
+    Action<string> contarTexto = contar;
+    contarTexto("oi");
+    Console.WriteLine(vistos);     // 1
+
+E o Func<in T, out TResultado> tem os dois: recebe por um lado e devolve pelo
+outro.
+
+    Func<object, string> f = coisa => $"[{coisa}]";
+    Func<string, object> g = f;
+    Console.WriteLine(g("oi"));     // [oi]
+
+Para lembrar: out sai, in entra. Se T aparece dos dois lados, a interface não
+pode ter nenhum dos dois, e é por isso que IList<T> não tem.
+
+Onde se erra: marcar tudo por costume. A variância é uma promessa: mais
+tarde, acrescentar um método que a quebre obriga a tirar a marca.

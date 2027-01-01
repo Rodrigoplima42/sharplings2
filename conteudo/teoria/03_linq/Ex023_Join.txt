@@ -1,0 +1,21 @@
+Join: achar o par
+
+O Join recebe quatro coisas: a outra sequência, a chave dos itens da
+primeira, a chave dos itens da segunda e o que fazer com cada par.
+
+    string[] siglas = ["PE", "RN"];
+    (string Uf, string Nome)[] estados = [("RN", "Natal"), ("PE", "Recife")];
+    var capitais = siglas.Join(estados, s => s, e => e.Uf, (s, e) => e.Nome);
+    Console.WriteLine(string.Join(" ", capitais));     // Recife Natal
+
+A ordem é a da primeira sequência. Quem não tem par some do resultado, e quem
+tem vários aparece várias vezes.
+
+Se você conhece SQL, é o INNER JOIN. E, como lá, comparar chaves erradas não
+dá erro: números combinam com números, e o resultado sai com cara de certo.
+
+Por dentro, o Join monta um Lookup da segunda sequência e a percorre uma vez
+só. É bem mais rápido do que procurar, para cada pedido, na lista inteira.
+
+Onde se erra: usar Join quando o objeto já está à mão. Se o pedido tivesse
+uma propriedade Cliente, bastaria um Select.

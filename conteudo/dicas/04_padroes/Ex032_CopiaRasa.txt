@@ -1,0 +1,8 @@
+Copiar o endereço de uma casa em outro papel não constrói outra casa. Quem pintar a
+parede por um papel muda o que se vê pelo outro.
+~
+O with aceita trocar mais de uma propriedade, separadas por vírgula. Troque também
+Itens, por uma lista nova com os mesmos itens. O sinal .. dentro de colchetes espalha
+uma lista em outra.
+~
+Fica: daAna with { Cliente = "Bia", Itens = [.. daAna.Itens] }

@@ -1,0 +1,7 @@
+Se cada pessoa que entra na sala traz um quadro novo, ninguém vê o que os outros
+escreveram. Só a primeira deveria trazer o quadro.
+~
+"Se ainda for null, crie e guarde" tem um operador próprio, parente do ??. Ele junta os
+dois pontos de interrogação com o sinal de guardar.
+~
+Troque = por ??=.

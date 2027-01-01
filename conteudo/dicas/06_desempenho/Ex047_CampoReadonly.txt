@@ -1,0 +1,7 @@
+Um livro de presença trancado em uma vitrine: quem quer assinar recebe uma cópia, assina
+e joga fora. O livro continua em branco.
+~
+A tranca é uma palavra na declaração do campo. Para uma classe ela só impede trocar o
+objeto, mas para um struct o objeto é o próprio campo.
+~
+Apague a palavra readonly.

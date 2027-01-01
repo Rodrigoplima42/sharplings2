@@ -1,0 +1,26 @@
+Deadlock
+
+Um deadlock é um círculo de esperas. Precisa de duas chaves e de duas threads
+que as peguem em ordens diferentes. O programa não cai nem avisa: só para.
+
+A cura clássica é uma ordem única para todas as chaves. Outras ajudam:
+
+- Segurar uma chave só por vez, sempre que der.
+- Não chamar código desconhecido, como um evento, dentro de um lock.
+- Desistir depois de um tempo, com Monitor.TryEnter:
+
+    object chave = new();
+    if (Monitor.TryEnter(chave, 100))
+    {
+        try { Console.WriteLine("entrei"); }     // entrei
+        finally { Monitor.Exit(chave); }
+    }
+
+A mesma thread pode entrar de novo em um lock que já é dela, então um método
+com lock pode chamar outro com o mesmo lock.
+
+O Join(2000) do exercício é o seu detector: espera até 2 segundos e devolve
+false se a thread não acabou.
+
+Onde se erra: testar com uma transferência de cada vez. O círculo só se fecha
+quando as duas acontecem quase juntas.

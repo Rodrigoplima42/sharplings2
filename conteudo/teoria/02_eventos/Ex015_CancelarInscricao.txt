@@ -1,0 +1,25 @@
+Quem entra precisa poder sair
+
+O -= procura na lista uma função igual à que você deu. Se não acha, não faz
+nada, e não avisa.
+
+    int n = 0;
+    Action mais = () => n++;
+    Action? lista = mais;
+    lista += mais;
+    lista -= mais;
+    lista?.Invoke();
+    Console.WriteLine(n);     // 1
+
+Um método com nome não tem esse problema: Mediu += Contar e Mediu -= Contar
+falam da mesma função.
+
+Sair importa também por causa da memória. Enquanto o objeto que avisa
+existir, ele segura todos os inscritos, porque precisa deles para avisar. Uma
+janela fechada que não saiu da lista continua ocupando memória e reagindo. É
+o vazamento de memória mais comum em programas C# com telas.
+
+O costume é entrar no construtor e sair no Dispose.
+
+Onde se erra: inscrever uma lambda direto, sem guardá-la, e depois descobrir
+que não há como tirá-la.

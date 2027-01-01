@@ -1,0 +1,7 @@
+"Maiores de 18 entram" e "18 ou mais entram" tratam diferente quem faz 18 hoje. A placa
+da loja diz a segunda.
+~
+Dentro de um padrão, os sinais de comparação são os mesmos de sempre, só que sem repetir
+o nome do lado esquerdo.
+~
+Troque > 100 por >= 100.

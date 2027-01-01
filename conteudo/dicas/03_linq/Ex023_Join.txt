@@ -1,0 +1,7 @@
+O armário número 3 e a pessoa número 3 não têm nada a ver um com o outro. Os números são
+iguais, mas são de coisas diferentes.
+~
+As duas funções do meio dizem que valor comparar: uma olha o pedido, a outra olha o
+cliente. O que, no pedido, diz de quem ele é?
+~
+Troque pedido.Id por pedido.ClienteId.

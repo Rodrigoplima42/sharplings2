@@ -1,0 +1,7 @@
+Se a primeira fila do banco é "qualquer pessoa", ninguém chega à fila dos idosos. O caso
+que aceita todos precisa ser o último.
+~
+Todo Quadrado também é uma Forma. Como os casos são lidos de cima para baixo, os mais
+específicos vêm antes.
+~
+Passe a linha Forma => 0, para depois da linha do Retangulo.

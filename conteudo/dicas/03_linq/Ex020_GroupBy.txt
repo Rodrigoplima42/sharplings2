@@ -1,0 +1,7 @@
+Imagine as notas fiscais separadas em montinhos, um por cidade. O programa conta quantas
+notas há em cada montinho. Era para somar o que está escrito nelas.
+~
+Cada grupo, o g, é uma sequência de vendas, e aceita tudo o que o LINQ faz. Além de
+Count, há Sum, que recebe uma função dizendo que número tirar de cada venda.
+~
+Troque g.Count() por g.Sum(v => v.Valor).

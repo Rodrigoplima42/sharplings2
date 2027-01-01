@@ -1,0 +1,6 @@
+"Espero você até as oito" é diferente de "espero você". Falta dizer o limite da espera.
+~
+Toda Task tem o método WaitAsync, que recebe um TimeSpan e devolve outra tarefa: a mesma
+espera, mas com prazo. Um TimeSpan se cria assim: TimeSpan.FromSeconds(5).
+~
+A linha fica: resposta = await Perguntar().WaitAsync(TimeSpan.FromMilliseconds(100));

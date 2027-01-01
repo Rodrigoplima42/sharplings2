@@ -1,0 +1,7 @@
+Para multiplicar duas caixas fechadas, abra cada uma antes, para saber que número há
+dentro. Pode haver outra caixa lá, e tudo bem: abre-se também.
+~
+As linhas do + e do - já fazem isso. Os lados a e b são expressões, e não números, e
+quem transforma uma expressão em número é o próprio Calcular.
+~
+A linha fica: Conta(var a, '*', var b) => Calcular(a) * Calcular(b),

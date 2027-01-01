@@ -1,0 +1,24 @@
+A promessa do construtor vazio
+
+new T() só compila se o método prometer, com where T : new(), que todo T
+aceito tem um construtor público sem parâmetros.
+
+    Console.WriteLine(Novo<Ponto>().X);     // 0
+
+    static T Novo<T>() where T : new() => new T();
+
+Uma classe sem nenhum construtor escrito ganha um vazio de graça. Assim que
+você escreve um com parâmetros, o de graça some, e ela deixa de servir.
+
+Se o tipo precisa de argumentos, a saída é receber uma função que o cria:
+
+    static List<T> Varios<T>(int n, Func<T> criar)
+        => Enumerable.Range(0, n).Select(_ => criar()).ToList();
+
+    class Ponto
+    {
+        public int X { get; set; }
+    }
+
+Onde se erra: pôr o new() antes de outras restrições. Ele vem sempre por
+último: where T : Base, IAlgo, new().

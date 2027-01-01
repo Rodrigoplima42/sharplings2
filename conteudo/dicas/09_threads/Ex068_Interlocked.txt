@@ -1,0 +1,7 @@
+Em vez de tirar o placar da parede, mudar o número e pendurar de volta, use um botão que
+aumenta o placar em um clique.
+~
+Interlocked tem Increment, que soma 1. Ele precisa mexer na própria variável, e não em
+uma cópia, e para isso existe a palavra ref.
+~
+Troque as três linhas por Interlocked.Increment(ref total);

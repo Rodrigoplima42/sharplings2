@@ -1,0 +1,26 @@
+Por que o Span tem tantas regras
+
+Um Span pode apontar para a pilha, com stackalloc. Se ele pudesse ser
+guardado em um objeto, sobreviveria ao método e apontaria para memória que já
+não é dele. O C# proíbe isso na compilação. Por isso um Span não pode:
+
+- ser campo de uma classe
+- ficar dentro de uma lambda
+- atravessar um await
+- ser embrulhado em object
+
+Memory<T> só aponta para o heap, então pode tudo isso. Em troca, não dá para
+ler direto dela: pede-se o Span na hora do uso.
+
+    ReadOnlyMemory<char> m = "tubarão".AsMemory();
+    ReadOnlyMemory<char> pedaco = m[..4];
+    Console.WriteLine(pedaco.Span[0]);     // t
+    Console.WriteLine(pedaco.ToString());     // tuba
+
+Uma regra simples: receba Span em métodos comuns e Memory em métodos async ou
+em classes que guardam o texto.
+
+Um tipo com as mesmas restrições do Span se declara com ref struct.
+
+Onde se erra: esquecer que a Memory segura o texto inteiro. Guardar 3 letras
+de um arquivo de 100 MB mantém os 100 MB na memória.

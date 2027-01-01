@@ -1,0 +1,7 @@
+Saber cozinhar não é o mesmo que ter o contrato de cozinheiro. Em C#, ter o método certo
+não basta: é preciso declarar que cumpre a interface.
+~
+Ao assinar, os tipos em aberto deixam de ser abertos. Olhe o método da classe: o que ele
+recebe e o que ele devolve?
+~
+Recebe string e devolve int: class LeitorDeHoras : IConversor<string, int>

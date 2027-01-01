@@ -1,0 +1,7 @@
+Você tranca a porta e diz "só abro quando a encomenda chegar". O entregador está do lado
+de fora, esperando você abrir.
+~
+Com await, a thread não fica parada na porta: vai cuidar de outras coisas e volta quando
+a tarefa acabar. O valor vem do mesmo jeito.
+~
+Troque Buscar().Result por await Buscar().

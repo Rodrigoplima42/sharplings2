@@ -1,0 +1,6 @@
+No exercício anterior a troca ia do gato para o animal. Aqui ela vai ao contrário: quem
+trata todos os animais também trata gatos.
+~
+Lá, a promessa era que T só saía, e a palavra era out. Aqui T só entra.
+~
+A linha fica: interface ITratador<in T>

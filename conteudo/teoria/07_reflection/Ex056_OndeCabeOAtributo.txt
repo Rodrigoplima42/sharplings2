@@ -1,0 +1,31 @@
+Regras para as suas etiquetas
+
+O AttributeUsage é um atributo para atributos. Ele controla três coisas:
+
+- onde cabe, com AttributeTargets; dá para juntar com |
+- se pode repetir no mesmo lugar, com AllowMultiple
+- se as classes filhas herdam, com Inherited
+
+    using System.Reflection;
+
+    var marcas = typeof(Foto).GetCustomAttributes<MarcaAttribute>();
+    Console.WriteLine(marcas.Count());     // 2
+
+    [Marca("praia"), Marca("verão")]
+    class Foto;
+
+    [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method,
+        AllowMultiple = true)]
+    class MarcaAttribute(string nome) : Attribute
+    {
+        public string Nome => nome;
+    }
+
+Sem AttributeUsage, o atributo cabe em qualquer lugar, uma vez só. Restringir
+ajuda quem usa: o engano vira erro de compilação, em vez de uma etiqueta que
+ninguém lê.
+
+IsDefined só pergunta se a etiqueta existe, sem criar o objeto dela.
+
+Onde se erra: procurar a etiqueta na classe quando ela está na propriedade.
+Cada membro tem as suas.

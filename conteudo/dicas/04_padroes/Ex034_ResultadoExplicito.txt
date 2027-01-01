@@ -1,0 +1,7 @@
+O caixa eletrônico sem notas não pode mostrar "saque realizado". Ele tem outra tela para
+isso, com o motivo.
+~
+Os dois records do fim do arquivo são as duas respostas possíveis. Um leva o saldo, o
+outro leva um texto.
+~
+Troque new Sucesso(saldo) por new Falha("saldo insuficiente").

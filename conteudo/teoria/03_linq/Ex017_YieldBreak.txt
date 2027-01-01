@@ -1,0 +1,25 @@
+O fim de uma sequência
+
+yield break é o return de um método com yield: encerra tudo, de onde estiver.
+Chegar ao fim do método também encerra.
+
+    Console.WriteLine(string.Join(" ", Contagem(3)));     // 3 2 1
+    Console.WriteLine(Contagem(-5).Count());              // 0
+
+    static IEnumerable<int> Contagem(int de)
+    {
+        if (de < 0) yield break;
+        for (int i = de; i > 0; i--) yield return i;
+    }
+
+A diferença para break aparece quando há código depois do laço: o break ainda
+passa por ele, e o yield break não.
+
+O LINQ tem prontos os parecidos com o deste exercício. TakeWhile para na
+primeira vez que a condição falha, e Where continua até o fim:
+
+    int[] n = [1, 9, 2];
+    Console.WriteLine(n.TakeWhile(x => x < 5).Count());     // 1
+    Console.WriteLine(n.Where(x => x < 5).Count());         // 2
+
+Onde se erra: usar Where quando a ideia era parar.

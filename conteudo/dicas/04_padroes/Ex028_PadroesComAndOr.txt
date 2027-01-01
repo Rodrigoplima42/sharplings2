@@ -1,0 +1,7 @@
+Ache um número que não seja "maior que 1 ou menor que 100". Não existe: todos servem
+para um dos lados.
+~
+Para estar dentro de uma faixa, é preciso cumprir os dois limites ao mesmo tempo, e não
+só um deles.
+~
+Troque or por and.

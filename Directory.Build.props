@@ -1,0 +1,16 @@
+<Project>
+  <!--
+    Vale para cada .cs de exercicios/ e conteudo/, que o .NET 10 trata como um programa de um
+    arquivo só. É o que faz o editor e o "dotnet run arquivo.cs" conhecerem o Teste.
+    O Executor também lê daqui a lista de avisos que reprovam.
+  -->
+  <PropertyGroup>
+    <WarningsAsErrors>
+      CS0108;CS0114;CS0162;CS0252;CS0253;CS0472;CS0642;CS0652;CS0665;CS1717;CS1718;CS4014;
+      CS8509;CS8600;CS8601;CS8602;CS8603;CS8604;CS8605;CS8618;CS8625;CS8629
+    </WarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)lib/Teste.cs" />
+  </ItemGroup>
+</Project>

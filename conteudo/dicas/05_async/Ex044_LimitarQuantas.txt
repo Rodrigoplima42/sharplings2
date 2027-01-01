@@ -1,0 +1,8 @@
+No provador da loja, você pega uma ficha para entrar e a devolve ao sair. Se não há
+ficha, espera alguém sair. Aqui, todo mundo entra sem ficha.
+~
+Pegar a ficha é await porteiro.WaitAsync(). Devolver é porteiro.Release(). A devolução
+precisa acontecer mesmo se o download falhar, e para isso existe o finally.
+~
+Escreva await porteiro.WaitAsync(); depois try { await Baixar(id); } e por último
+finally { porteiro.Release(); }

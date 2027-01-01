@@ -1,0 +1,7 @@
+Duas pessoas leem "10" no quadro, cada uma soma 1 de cabeça, e as duas escrevem "11". Se
+só uma pudesse chegar ao quadro por vez, daria 12.
+~
+A variável trava é a chave da sala do quadro. lock (trava) { ... } espera a chave,
+entra, e a devolve no fim. Ler e escrever precisam estar na mesma visita.
+~
+Ponha as três linhas dentro de lock (trava) { ... }.

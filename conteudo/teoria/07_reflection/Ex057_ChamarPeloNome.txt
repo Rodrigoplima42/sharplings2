@@ -1,0 +1,25 @@
+Invoke
+
+Um MethodInfo descreve um método da classe, e não de um objeto. Para chamá-lo,
+o Invoke pede o objeto e um array com os argumentos.
+
+    var m = typeof(string).GetMethod("Contains", [typeof(string)])!;
+    Console.WriteLine(m.Invoke("tubarão", ["bar"]));     // True
+
+A lista de tipos no GetMethod escolhe entre as sobrecargas. Sem ela, um nome
+com várias versões lança AmbiguousMatchException.
+
+Se o método chamado lançar uma exceção, o Invoke a embrulha em uma
+TargetInvocationException. A verdadeira está em InnerException. Você vai
+precisar disso daqui a pouco.
+
+Para chamar muitas vezes, dá para transformar o MethodInfo em um delegate,
+que é bem mais rápido:
+
+    var maiuscula = typeof(string).GetMethod("ToUpper", Type.EmptyTypes)!
+        .CreateDelegate<Func<string, string>>();
+    Console.WriteLine(maiuscula("oi"));     // OI
+
+Onde se erra: aceitar um nome vindo do usuário e chamar o que ele pedir. É
+uma porta aberta: confira contra uma lista do que é permitido, ou exija um
+atributo no método.

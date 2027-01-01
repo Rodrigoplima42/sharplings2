@@ -1,0 +1,7 @@
+"O primeiro é o chefe, o segundo é o Zé" descreve uma fila de duas pessoas. "O primeiro
+é o chefe, e o resto é a equipe" descreve uma fila de qualquer tamanho.
+~
+Sem nada antes, var numeros é um item só, um texto. Os dois pontinhos fazem dele um
+pedaço da lista.
+~
+Fica assim: ["somar", .. var numeros]

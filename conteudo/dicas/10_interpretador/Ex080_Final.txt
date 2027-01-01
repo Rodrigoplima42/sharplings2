@@ -1,0 +1,11 @@
+Comece pelo TODO 1, no Leitor. Hoje ele responde: erro: não entendi "repita". Depois de
+consertar, a mensagem muda, e aí é a vez do TODO 2.
+~
+TODO 1: copie o caso do enquanto, e troque a palavra e o record que ele cria.
+~
+TODO 2: calcule a quantidade uma vez só, antes de começar. Depois, um for comum do C#
+chama corpo.ForEach(Executar) a cada volta.
+~
+No Leitor: case "repita": return new Repita(Comparacao(), Bloco());
+Na Barbatana: case Repita(var vezes, var corpo): int quantas = Calcular(vezes); for (int
+i = 0; i < quantas; i++) corpo.ForEach(Executar); break;

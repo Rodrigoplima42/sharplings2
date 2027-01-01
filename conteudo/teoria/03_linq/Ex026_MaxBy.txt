@@ -1,0 +1,22 @@
+A família By
+
+Max devolve o valor comparado. MaxBy compara pelo valor, mas devolve o item.
+O mesmo vale para outros:
+
+    string[] frutas = ["uva", "abacaxi", "kiwi", "figo"];
+    Console.WriteLine(frutas.Max(f => f.Length));       // 7
+    Console.WriteLine(frutas.MaxBy(f => f.Length));     // abacaxi
+    Console.WriteLine(frutas.MinBy(f => f.Length));     // uva
+
+DistinctBy fica com o primeiro item de cada chave:
+
+    var umPorTamanho = frutas.DistinctBy(f => f.Length);
+    Console.WriteLine(string.Join(" ", umPorTamanho));     // uva abacaxi kiwi
+
+Antes de existir o MaxBy, usava-se OrderByDescending(...).First(). Funciona,
+mas ordena a lista toda só para pegar um item.
+
+Outro útil é o Chunk, que corta a sequência em pedaços de tamanho fixo.
+
+Onde se erra: em uma sequência vazia, o MaxBy de uma classe devolve null, e
+não lança exceção. Por isso o ? em Produto?.

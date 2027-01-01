@@ -1,0 +1,23 @@
+A promessa que você cumpre
+
+Uma Task normalmente vem de um método async. Às vezes, porém, quem sabe que
+acabou é outra coisa: um evento, um botão, uma biblioteca antiga. O
+TaskCompletionSource faz a ponte.
+
+    var clique = new TaskCompletionSource<string>();
+    Console.WriteLine(clique.Task.IsCompleted);     // False
+    clique.SetResult("botão azul");
+    Console.WriteLine(await clique.Task);           // botão azul
+
+Também dá para cumprir com um erro (SetException) ou com um cancelamento
+(SetCanceled), e o await reage como em qualquer tarefa.
+
+SetResult só pode ser chamado uma vez; na segunda, lança uma exceção. O
+TrySetResult devolve false no lugar disso, e é o certo para eventos, que
+podem disparar de novo.
+
+Para um código de verdade, faltaria uma coisa: sair do evento depois da
+primeira medida, como no exercício 15.
+
+Onde se erra: esquecer um caminho em que a promessa nunca é cumprida. Quem
+espera por ela fica parado para sempre, sem nenhum erro na tela.

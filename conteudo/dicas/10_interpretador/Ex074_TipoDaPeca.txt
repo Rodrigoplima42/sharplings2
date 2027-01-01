@@ -1,0 +1,7 @@
+Em um crachá, "Visitante" não é o nome da pessoa: é uma palavra reservada. É preciso
+olhar a lista das reservadas antes de achar que é um nome.
+~
+Um caso do switch pode aceitar vários textos, juntando-os com or, como em "sim" or "s"
+=> ...
+~
+Acrescente: "mostre" or "se" or "enquanto" or "fim" => new Peca(Tipo.Palavra, texto),

@@ -1,0 +1,28 @@
+Como um framework enche os seus objetos
+
+Você acabou de fazer, em miniatura, o que um framework web faz com um
+formulário: olha as propriedades, acha o valor de mesmo nome, converte e
+guarda.
+
+    object n = Convert.ChangeType("42", typeof(int));
+    Console.WriteLine(n.GetType().Name);     // Int32
+
+    var p = new Ponto();
+    typeof(Ponto).GetProperty("X")!.SetValue(p, 7);
+    Console.WriteLine(p.X);     // 7
+
+    class Ponto
+    {
+        public int X { get; set; }
+    }
+
+O ChangeType cobre os tipos básicos. Enums, datas em outros formatos e tipos
+como int? precisam de tratamento próprio, e é aí que uma biblioteca de
+verdade tem centenas de linhas.
+
+Reflection custa caro se for repetida. As bibliotecas a usam uma vez por
+tipo, guardam o que descobriram e reaproveitam. As mais novas nem isso:
+geram o código na compilação, com source generators.
+
+Onde se erra: usar um struct como objeto. SetValue recebe object, então o
+struct é embrulhado, e a propriedade muda só na cópia.

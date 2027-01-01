@@ -1,0 +1,25 @@
+Um tipo que só existe se for válido
+
+Se todo objeto Idade nasce conferido, quem recebe uma Idade não precisa
+conferir de novo. A regra mora em um lugar só.
+
+    var email = new Email(" ANA@EXEMPLO.COM ");
+    Console.WriteLine(email.Valor);     // ana@exemplo.com
+
+    record Email(string Valor)
+    {
+        public string Valor { get; } = Valor.Contains('@')
+            ? Valor.Trim().ToLower()
+            : throw new ArgumentException("E-mail sem @");
+    }
+
+Também evita trocas: um método que pede (Email, Idade) não aceita os dois na
+ordem errada. Com (string, int, int), o compilador não ajudaria.
+
+A propriedade foi declarada só com get, sem init. Com init, o with poderia
+trocar o valor sem passar pela conferência:
+
+    // idade with { Anos = -5 }     com init, compilaria
+
+Onde se erra: escrever a propriedade sem o = Anos. O parâmetro passa a ser
+ignorado, e a propriedade fica com zero.

@@ -1,0 +1,8 @@
+Se você pergunta o telefone de alguém que não está na agenda, "não achei" ajuda. "É
+zero" faz você discar zero.
+~
+TryGetValue responde se a chave existe e, se existir, entrega o valor pelo out. Combine
+com ? : e com throw, como no record da idade.
+~
+Escreva: Nome(var nome) => memoria.TryGetValue(nome, out int v) ? v : throw new
+ErroNoPrograma($"não conheço {nome}"),

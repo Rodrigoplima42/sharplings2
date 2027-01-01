@@ -1,0 +1,7 @@
+Faça a conta à mão, na ordem: o parcial começa em 0, e é multiplicado por 2. E depois
+por 3. Quando ele vai sair do zero?
+~
+O primeiro valor precisa ser neutro, ou seja, não mudar o resultado. Em uma soma, o
+neutro é 0. E em uma multiplicação?
+~
+Troque o 0 por 1.

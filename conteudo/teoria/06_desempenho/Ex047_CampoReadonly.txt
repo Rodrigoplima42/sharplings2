@@ -1,0 +1,25 @@
+A cópia defensiva
+
+readonly promete que o campo não muda. Se o campo é um struct, chamar um
+método nele poderia mudá-lo. Sem ter como saber, o C# se protege: copia o
+struct e chama o método na cópia.
+
+Dá para acabar com a dúvida. Um membro marcado com readonly promete que não
+muda nada, e um readonly struct promete isso para todos:
+
+    var v = new Vetor(3, 4);
+    Console.WriteLine(v.Tamanho);     // 5
+
+    readonly struct Vetor(double x, double y)
+    {
+        public double Tamanho => Math.Sqrt(x * x + y * y);
+    }
+
+Sem a cópia escondida, ele também é mais rápido, e o defeito deste exercício
+fica impossível: um readonly struct nem compila se tiver um Valor++.
+
+O mesmo acontece com parâmetros in, que passam um struct por referência só
+para leitura.
+
+Onde se erra: deixar o editor sugerir readonly e aceitar sem olhar se o campo
+é um struct que muda.

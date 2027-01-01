@@ -1,0 +1,7 @@
+Um abajur com a lâmpada soldada só serve com aquela lâmpada. Com um soquete, você põe a
+que quiser. A interface é o soquete, mas a classe soldou a lâmpada.
+~
+Os parâmetros podem ir junto do nome da classe, como em RelogioParado(int hora). O tipo
+do parâmetro deve ser a interface, para aceitar qualquer relógio.
+~
+Escreva class Saudacao(IRelogio relogio) e apague a linha do campo.

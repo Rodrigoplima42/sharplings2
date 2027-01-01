@@ -1,0 +1,25 @@
+Delegates são listas de chamadas
+
+Uma variável de delegate pode guardar várias funções. O += acrescenta, o -=
+tira, e chamar a variável chama todas, na ordem em que entraram.
+
+    int n = 1;
+    Action passos = () => n += 1;
+    passos += () => n *= 10;
+    passos();
+    Console.WriteLine(n);                                    // 20
+    Console.WriteLine(passos.GetInvocationList().Length);    // 2
+
+Se as funções devolvem valores, só o da última chega até você:
+
+    Func<int> f = () => 1;
+    f += () => 2;
+    Console.WriteLine(f());     // 2
+
+E se uma delas lança uma exceção, as seguintes não rodam.
+
+O delegate em si não muda: += cria outro, com uma função a mais, e guarda no
+lugar. É como o + das strings.
+
+Onde se erra: usar várias funções em um Func esperando receber todas as
+respostas. Para isso, percorra o GetInvocationList.

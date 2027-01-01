@@ -1,0 +1,25 @@
+Restrições: menos tipos, mais poderes
+
+Sem restrição, T pode ser tudo, então o método só pode fazer o que todo
+objeto faz, como ToString. Cada where fecha a porta para alguns tipos e abre
+operações para o método:
+
+    List<int> notas = [7, 8, 9];
+    Console.WriteLine(Descrever(notas));     // 3 itens
+
+    static string Descrever<T>(T lista) where T : ICollection<int>
+        => $"{lista.Count} itens";
+
+As restrições mais comuns:
+
+- where T : IAlgo: precisa assinar a interface
+- where T : Base: precisa herdar da classe
+- where T : class ou struct: só referências ou só valores
+- where T : new(): precisa ter um construtor vazio
+
+Dá para juntar várias, separadas por vírgula.
+
+O CompareTo devolve um número: negativo se o primeiro vem antes, zero se
+empatam e positivo se vem depois.
+
+Onde se erra: tentar a > b. O sinal > não faz parte de IComparable.

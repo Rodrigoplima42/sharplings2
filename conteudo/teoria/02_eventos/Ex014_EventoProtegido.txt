@@ -1,0 +1,26 @@
+O que a palavra event acrescenta
+
+Sem event, Vendeu seria um campo público com um delegate. Funcionaria, mas
+qualquer um, de fora, poderia:
+
+- apagar os outros inscritos, com =
+- fingir uma venda, chamando loja.Vendeu(1000)
+
+Com event, só a própria classe pode disparar ou trocar. É a mesma ideia de
+uma propriedade: um acesso controlado a um campo.
+
+    var sino = new Sino();
+    int toques = 0;
+    sino.Tocou += () => toques++;
+    // sino.Tocou();     não compila: só o Sino pode disparar
+    sino.Tocar();
+    Console.WriteLine(toques);     // 1
+
+    class Sino
+    {
+        public event Action? Tocou;
+        public void Tocar() => Tocou?.Invoke();
+    }
+
+Onde se erra: tentar disparar o evento de uma classe filha. Nem ela pode. O
+costume é a mãe oferecer um método protected, como OnTocou, que dispara.

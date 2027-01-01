@@ -1,0 +1,26 @@
+Valores e referências
+
+Uma variável de classe guarda o endereço de um objeto. Uma variável de struct
+guarda o próprio objeto. Por isso, copiar um struct copia tudo:
+
+    var a = new Medida { Valor = 1 };
+    var b = a;
+    b.Valor = 2;
+    Console.WriteLine(a.Valor);     // 1
+
+    struct Medida
+    {
+        public int Valor;
+    }
+
+Todo caminho copia: passar a um método, devolver, ler da lista. O array é a
+exceção, porque a posição dele é a própria variável:
+
+    // array[0].X = 5;     funciona
+    // lista[0].X = 5;     não compila
+
+A vantagem é o desempenho. Uma lista de mil structs é um bloco só de memória;
+uma lista de mil classes são mil objetos espalhados, mais um para a lista.
+
+Onde se erra: criar structs que mudam. O conselho comum é fazer structs
+pequenos e que não mudam, como readonly record struct.

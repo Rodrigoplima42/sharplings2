@@ -1,0 +1,33 @@
+Escolher o tipo pela forma de entregar
+
+- Um valor, já: T
+- Um valor, depois: Task<T>
+- Vários, já: IEnumerable<T>
+- Vários, aos poucos: IAsyncEnumerable<T>
+
+O último junta os outros dois. O método pausa no await, esperando o mundo, e
+pausa no yield, esperando quem consome.
+
+    await foreach (string s in Gritar(Fonte()))
+        Console.WriteLine(s);     // OI
+
+    static async IAsyncEnumerable<string> Gritar(
+        IAsyncEnumerable<string> textos)
+    {
+        await foreach (string t in textos) yield return t.ToUpper();
+    }
+
+    static async IAsyncEnumerable<string> Fonte()
+    {
+        await Task.Yield();
+        yield return "oi";
+    }
+
+Gritar é um operador assíncrono, primo do ACada que você fez no LINQ.
+
+Para aceitar cancelamento, o método recebe um token com um atributo:
+[EnumeratorCancellation] CancellationToken token. Quem consome o entrega com
+WithCancellation(token).
+
+Onde se erra: tirar o async da declaração. Com await no corpo ele é
+obrigatório, mesmo sem nenhuma Task à vista.

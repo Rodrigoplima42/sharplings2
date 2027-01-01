@@ -1,0 +1,22 @@
+Uma sequência não é uma coleção
+
+Uma List tem os itens. Um IEnumerable só sabe produzi-los, e refaz a produção
+a cada percurso. Todo foreach, Sum ou First começa do início.
+
+    int rodadas = 0;
+    var dados = Enumerable.Range(1, 3).Select(n => { rodadas++; return n; });
+    dados.First();
+    Console.WriteLine(rodadas);     // 1
+    dados.Sum();
+    Console.WriteLine(rodadas);     // 4
+
+O First parou no primeiro, e o Sum foi até o fim.
+
+Isso pesa quando produzir um item é caro (ler um arquivo, ir ao banco) e
+engana quando o resultado muda de uma vez para a outra (sortear um número).
+
+ToList e ToArray resolvem, mas ocupam memória com todos os itens. Se você vai
+percorrer uma vez só, deixe preguiçoso.
+
+Onde se erra: pôr ToList depois de cada operação, por garantia. Um só, no
+fim, basta.

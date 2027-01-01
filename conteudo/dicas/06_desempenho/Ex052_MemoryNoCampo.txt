@@ -1,0 +1,7 @@
+Um post-it na tela serve enquanto você está na mesa. Para guardar no arquivo, o recado
+precisa ir para uma ficha.
+~
+A ficha tem quase o mesmo nome: ReadOnlyMemory<char>. É o mesmo tipo do parâmetro texto,
+que pode ser guardado como veio.
+~
+A linha fica: private readonly ReadOnlyMemory<char> guardado = texto;

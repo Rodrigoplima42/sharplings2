@@ -1,0 +1,23 @@
+and, or e not
+
+São os parentes de &&, || e !, mas para padrões. A vantagem é dizer o valor
+uma vez só:
+
+    int nota = 7;
+    Console.WriteLine(nota is >= 5 and < 10);           // True
+    Console.WriteLine(nota is 0 or 10);                 // False
+    Console.WriteLine("oi" is not null);                // True
+
+O is not null é o jeito mais claro de conferir se há algo.
+
+Na ordem, not vem antes de and, que vem antes de or. Na dúvida, parênteses:
+
+    char c = 'É';
+    Console.WriteLine(c is (>= 'a' and <= 'z') or 'É');     // True
+
+Onde se erra: no not com or. O padrão
+
+    // nota is not 0 or 10
+
+quer dizer "(não é 0) ou (é 10)", e não "não é nem 0 nem 10". O certo é
+not (0 or 10).

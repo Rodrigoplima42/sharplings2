@@ -1,0 +1,7 @@
+Ser um valor não basta para poder somar: segunda-feira mais terça-feira não dá nada. A
+exigência está frouxa demais.
+~
+Troque a exigência por uma que garanta a soma. O enunciado diz qual interface os números
+assinam. Ela leva o próprio T entre < >, como IComparable<T>.
+~
+O fim da linha vira: where T : INumber<T>

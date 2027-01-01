@@ -1,0 +1,7 @@
+Para cancelar uma assinatura, não adianta mandar outra pessoa com a mesma roupa. Precisa
+ser quem assinou.
+~
+A função que entrou na lista está guardada em uma variável, criada no começo do
+programa. É ela que deve sair.
+~
+A linha fica: sensor.Mediu -= contar;
