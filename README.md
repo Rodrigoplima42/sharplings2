@@ -17,7 +17,21 @@ incompleto: você conserta, salva e vê o resultado na hora.
 >   de Rust que deram origem à ideia. Este projeto não é oficial nem tem ligação
 >   com ele.
 
-Precisa do SDK do .NET 10 ou mais novo. Não há mais nada para instalar.
+## O que instalar
+
+| Programa | Para quê | Confira com |
+|----------|----------|-------------|
+| **SDK do .NET 10** ou mais novo | compila e roda os exercícios; só o runtime não basta | `dotnet --version` |
+
+No Fedora:
+
+```sh
+sudo dnf install dotnet-sdk-10.0
+```
+
+Em outra distribuição, instale os mesmos programas pelo gerenciador de pacotes e
+confira a versão. Se a de lá for mais antiga, veja [como instalar a nova](https://dotnet.microsoft.com/download).
+Não há mais nenhuma dependência.
 
 ## Como usar
 
